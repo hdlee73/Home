@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T04:14:39.529Z",
+  "updatedAt": "2026-12-04T05:31:32.168Z",
   "owner": "hdlee73",
   "apps": [
     {
@@ -12,7 +12,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/fss-insights-web",
       "homepage": "https://hdlee73.github.io/fss-insights-web/",
-      "pushedAt": "2026-12-02T02:00:56Z",
+      "pushedAt": "2026-12-04T01:04:37Z",
       "release": null
     },
     {
@@ -25,7 +25,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/FSS_insights",
       "homepage": null,
-      "pushedAt": "2026-12-03T04:09:04Z",
+      "pushedAt": "2026-12-04T00:49:24Z",
       "release": {
         "tag": "v3.1.0",
         "name": "FSS Insights v3.1.0",
@@ -36,7 +36,7 @@
           {
             "name": "fss-insights-v3.1.0.apk",
             "size": 10903482,
-            "downloads": 17,
+            "downloads": 20,
             "url": "https://github.com/hdlee73/FSS_insights/releases/download/v3.1.0/fss-insights-v3.1.0.apk"
           }
         ],
