@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T01:28:03.665Z",
+  "updatedAt": "2026-12-07T05:19:31.542Z",
   "owner": "hdlee73",
   "apps": [
     {
@@ -25,7 +25,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/FSS_insights",
       "homepage": null,
-      "pushedAt": "2026-12-07T01:09:17Z",
+      "pushedAt": "2026-12-07T05:09:29Z",
       "release": {
         "tag": "v3.2.0",
         "name": "FSS Insights v3.2.0",
@@ -36,7 +36,7 @@
           {
             "name": "fss-insights-v3.2.0.apk",
             "size": 10921470,
-            "downloads": 3,
+            "downloads": 5,
             "url": "https://github.com/hdlee73/FSS_insights/releases/download/v3.2.0/fss-insights-v3.2.0.apk"
           }
         ],
@@ -140,7 +140,7 @@
     {
       "repo": "Everynote",
       "name": "Everynote",
-      "description": "(안드로이드)PDF, HWP, DOC 등을 읽고 필기할 수 있는 윈도우용 프로그램(HWP, DOC 등은 PDF로 변환), epub도 가능",
+      "description": "(안드로이드)PDF, HWP, DOC 등을 읽고 필기할 수 있는 안드로이드앱(HWP, DOC 등은 PDF로 변환), epub도 가능",
       "icon": null,
       "language": "Java",
       "topics": [],
