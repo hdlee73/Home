@@ -15,40 +15,52 @@
     "예시-저장소이름": {
       "name": "화면에 보일 앱 이름",
       "description": "저장소 설명 대신 보여줄 소개 문구",
+      "descriptionEn": "영문 화면에서 보여줄 소개 문구 (비워 두면 한국어 소개를 보여줌)",
       "homepage": "https://example.com"
     },
     "FSS_insights": {
-      "description": "* V2.0.0 이전 버전이 설치된 경우 기존 앱을 삭제하고 설치해 주세요\n(안드로이드) 뉴스검색(키워드 저장), 시장동향, 금융회사 주요 현황, 금융당국 보도자료 등을 볼 수 있는 앱"
+      "description": "* V2.0.0 이전 버전이 설치된 경우 기존 앱을 삭제하고 설치해 주세요\n(안드로이드) 뉴스검색(키워드 저장), 시장동향, 금융회사 주요 현황, 금융당국 보도자료 등을 볼 수 있는 앱",
+      "descriptionEn": "* If a version earlier than V2.0.0 is installed, please uninstall it before installing.\n(Android) An app for news search (with saved keywords), market trends, key figures on financial institutions, and press releases from financial authorities."
     },
     "EngHub": {
-      "description": "* 기존에 설치한 경우 기존 앱을 삭제하고 설치하세요\n(안드로이드) 영어 사전부터 스피킹, 리스닝, 리딩 등을 모두 학습할 수 있는 안드로이드앱"
+      "description": "* 기존에 설치한 경우 기존 앱을 삭제하고 설치하세요\n(안드로이드) 영어 사전부터 스피킹, 리스닝, 리딩 등을 모두 학습할 수 있는 안드로이드앱",
+      "descriptionEn": "* If you installed it before, please uninstall the existing app first.\n(Android) An all-in-one English learning app, from a dictionary to speaking, listening, and reading practice."
     },
     "Everynote_And": {
-      "description": "(안드로이드) PDF, HWP, DOC 등을 읽고 필기할 수 있는 안드로이드앱(HWP, DOC 등은 PDF로 변환), epub로 가능"
+      "description": "(안드로이드) PDF, HWP, DOC 등을 읽고 필기할 수 있는 안드로이드앱(HWP, DOC 등은 PDF로 변환), epub로 가능",
+      "descriptionEn": "(Android) An app for reading and annotating PDF, HWP, DOC and other files (HWP, DOC, etc. are converted to PDF). EPUB is also supported."
     },
     "Dailyhabit": {
-      "description": "(안드로이드) 일주일간 일정 확인, todo list, 루틴, 맛집, 독서, 한줄일기 등의 기능을 가진 안드로이드 앱(일반용, 천주교인용 별도)"
+      "description": "(안드로이드) 일주일간 일정 확인, todo list, 루틴, 맛집, 독서, 한줄일기 등의 기능을 가진 안드로이드 앱(일반용, 천주교인용 별도)",
+      "descriptionEn": "(Android) An app for your weekly schedule, to-do list, routines, favorite restaurants, reading log, one-line diary, and more (separate general and Catholic editions)."
     },
     "Everynote_Win": {
-      "description": "(윈도우)PDF, HWP, DOC 등을 읽고 필기할 수 있는 윈도우용 프로그램(HWP, DOC 등은 PDF로 변환), epub도 가능"
+      "description": "(윈도우)PDF, HWP, DOC 등을 읽고 필기할 수 있는 윈도우용 프로그램(HWP, DOC 등은 PDF로 변환), epub도 가능",
+      "descriptionEn": "(Windows) A program for reading and annotating PDF, HWP, DOC and other files (HWP, DOC, etc. are converted to PDF). EPUB is also supported."
     },
     "SnapRead": {
-      "description": "(안드로이드)사진을 찍어서 문자를 추출하거나 스캔 등을 할 수 있는 앱"
+      "description": "(안드로이드)사진을 찍어서 문자를 추출하거나 스캔 등을 할 수 있는 앱",
+      "descriptionEn": "(Android) An app that extracts text from photos and scans documents."
     },
     "Everylaw": {
-      "description": "(안드로이드)법조문, 키워드 등 검색시 하위 법령까지 한꺼번에 볼 수 있는 앱"
+      "description": "(안드로이드)법조문, 키워드 등 검색시 하위 법령까지 한꺼번에 볼 수 있는 앱",
+      "descriptionEn": "(Android) An app that shows a law together with all of its subordinate regulations when you search by article or keyword."
     },
     "EveryCorp": {
-      "description": "(안드로이드) 기업개황, 감사보고서, 공시(DART, KIND), 주가 추이 등을 한 눈에 볼 수 있는 앱."
+      "description": "(안드로이드) 기업개황, 감사보고서, 공시(DART, KIND), 주가 추이 등을 한 눈에 볼 수 있는 앱.",
+      "descriptionEn": "(Android) An app that shows company overviews, audit reports, disclosures (DART, KIND), and stock price trends at a glance."
     },
     "FSS_Insights_Win": {
-      "description": "(윈도우) 뉴스검색(키워드 저장), 시장동향, 금융회사 주요 현황, 금융당국 보도자료 등을 볼 수 있는 앱"
+      "description": "(윈도우) 뉴스검색(키워드 저장), 시장동향, 금융회사 주요 현황, 금융당국 보도자료 등을 볼 수 있는 앱",
+      "descriptionEn": "(Windows) An app for news search (with saved keywords), market trends, key figures on financial institutions, and press releases from financial authorities."
     },
     "Everynote": {
-      "description": "(안드로이드)PDF, HWP, DOC 등을 읽고 필기할 수 있는 안드로이드앱(HWP, DOC 등은 PDF로 변환), epub도 가능"
+      "description": "(안드로이드)PDF, HWP, DOC 등을 읽고 필기할 수 있는 안드로이드앱(HWP, DOC 등은 PDF로 변환), epub도 가능",
+      "descriptionEn": "(Android) An app for reading and annotating PDF, HWP, DOC and other files (HWP, DOC, etc. are converted to PDF). EPUB is also supported."
     },
     "fss-insights-web": {
       "description": "www.fssinsights.com(모바일, PC 모두 접속 가능)\n(웹버전) 뉴스검색(키워드 저장), 시장동향, 금융회사 주요 현황, 금융당국 보도자료 등을 볼 수 있는 웹사이트",
+      "descriptionEn": "www.fssinsights.com (works on both mobile and PC)\n(Web) A website for news search (with saved keywords), market trends, key figures on financial institutions, and press releases from financial authorities.",
       "homepage": "https://hdlee73.github.io/fss-insights-web/"
     }
   }
