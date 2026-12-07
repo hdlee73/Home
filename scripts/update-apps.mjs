@@ -67,6 +67,8 @@ for (const repo of repos) {
     repo: repo.name,
     name: ov.name || repo.name,
     description: ov.description || repo.description || '',
+    // 영문 화면용 소개(선택). 없으면 사이트가 한국어 소개를 그대로 보여준다.
+    descriptionEn: ov.descriptionEn || '',
     icon: ov.icon || null,
     language: repo.language,
     topics: repo.topics || [],

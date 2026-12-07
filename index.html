@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="site-version" content="2.11.8">
+    <meta name="site-version" content="2.12.0">
     <meta name="author" content="이현덕 (hdlee73@gmail.com)">
     <title>이현덕 홈페이지</title>
     <meta name="description" content="공인회계사 이현덕의 홈페이지입니다. 이력과 직접 만든 앱, 유튜브·블로그 자료실을 모아 두었습니다.">
@@ -16,6 +16,7 @@
     <meta property="og:url" content="https://hdlee73.github.io/Home/">
     <meta property="og:image" content="https://hdlee73.github.io/Home/Study2.png">
     <meta property="og:locale" content="ko_KR">
+    <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="이현덕 홈페이지">
     <meta name="twitter:description" content="공인회계사 이현덕의 홈페이지입니다. 이력과 직접 만든 앱, 유튜브·블로그 자료실을 모아 두었습니다.">
@@ -86,8 +87,8 @@
 
     <!-- New Version Banner (shown when a newer deployment is detected) -->
     <div id="updateBanner" class="hidden fixed top-0 inset-x-0 z-50 bg-blue-600 text-white text-xs sm:text-sm px-4 py-2.5 flex items-center justify-center gap-3 shadow-md">
-        <span><i class="fa-solid fa-arrows-rotate mr-1"></i> 홈페이지 새 버전(<span id="updateBannerVersion"></span>)이 배포되었습니다.</span>
-        <button id="updateReloadBtn" class="px-2.5 py-1 rounded-lg bg-white text-blue-700 font-semibold hover:bg-blue-50">새로고침</button>
+        <span><i class="fa-solid fa-arrows-rotate mr-1"></i> <span data-i18n="banner.pre">홈페이지 새 버전(</span><span id="updateBannerVersion"></span><span data-i18n="banner.post">)이 배포되었습니다.</span></span>
+        <button id="updateReloadBtn" data-i18n="banner.reload" class="px-2.5 py-1 rounded-lg bg-white text-blue-700 font-semibold hover:bg-blue-50">새로고침</button>
     </div>
 
     <div class="max-w-5xl mx-auto space-y-8">
@@ -97,30 +98,36 @@
             <!-- Decorative Accent Blur -->
             <div class="absolute -top-16 -right-16 w-64 h-64 bg-blue-50 rounded-full blur-3xl pointer-events-none"></div>
 
+            <!-- Language switch (KO / EN) -->
+            <div role="group" aria-label="언어 / Language" class="absolute top-4 right-4 z-20 inline-flex items-center p-0.5 rounded-full bg-white/90 border border-slate-200 shadow-sm text-[11px] font-semibold">
+                <button type="button" data-lang-btn="ko" lang="ko" aria-pressed="true" title="한국어로 보기" class="px-2.5 py-1 rounded-full transition-colors">KO</button>
+                <button type="button" data-lang-btn="en" lang="en" aria-pressed="false" title="View in English" class="px-2.5 py-1 rounded-full transition-colors">EN</button>
+            </div>
+
             <!-- Profile Image Container -->
             <div class="relative group flex-shrink-0">
                 <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full p-1.5 bg-gradient-to-tr from-blue-500 via-sky-300 to-indigo-500 shadow-lg">
                     <img id="profilePhoto" src="Study2.png" 
-                         alt="이현덕 프로필 일러스트" 
+                         alt="이현덕 프로필 일러스트" data-i18n-attr="alt=profile.photoAlt" 
                          onerror="this.onerror=null; this.src='https://placehold.co/300x300/e2e8f0/1e293b?text=HyunDuk+Lee';"
                          class="w-full h-full object-cover rounded-full bg-slate-100">
                 </div>
-                <span class="absolute bottom-2 right-2 bg-emerald-500 text-white p-2 rounded-full ring-4 ring-white text-xs shadow-md" title="현재 파견 근무 중">
+                <span class="absolute bottom-2 right-2 bg-emerald-500 text-white p-2 rounded-full ring-4 ring-white text-xs shadow-md" title="현재 파견 근무 중" data-i18n-attr="title=profile.badgeTitle">
                     <i class="fa-solid fa-briefcase"></i>
                 </span>
             </div>
 
             <!-- Header Info -->
             <div class="flex-1 text-center md:text-left space-y-3 z-10">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold tracking-wide">
+                <div data-i18n="profile.cert" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold tracking-wide">
                     <i class="fa-solid fa-certificate"></i> 한국공인회계사 (KICPA)
                 </div>
                 
-                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">
+                <h1 data-i18n="profile.name" class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">
                     이현덕 <span class="text-lg sm:text-xl font-normal text-slate-500 ml-2">HYUN DUK LEE</span>
                 </h1>
                 
-                <p class="text-slate-600 text-sm leading-relaxed max-w-2xl">
+                <p data-i18n="profile.lead" class="text-slate-600 text-sm leading-relaxed max-w-2xl">
                     금융감독원에서 26년간 근무하며 금융투자, 은행, 회계, 가상자산 분야의 감독 실무와 제도 업무를 담당했습니다. 그 과정에서 여러 차례의 금융위기와 시장 구조 변화를 현장에서 경험했습니다. 시장 질서 확립과 투자자 보호를 업무의 기본 원칙으로 삼아 왔습니다. 이러한 경험을 바탕으로 새롭게 등장하는 금융 리스크를 점검하고 제도에 반영하는 일에 기여하고자 합니다.
                 </p>
 
@@ -136,14 +143,14 @@
                     </a>
                     <a id="resumeLink" href="resume.pdf" download="resume.pdf" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-sm hover:shadow">
                         <i class="fa-solid fa-file-arrow-down"></i>
-                        이력서 (PDF) 다운로드
+                        <span data-i18n="profile.resume">이력서 (PDF) 다운로드</span>
                     </a>
                 </div>
-                <button id="profileAdminBtn" type="button" class="text-[11px] text-slate-400 hover:text-slate-600 underline underline-offset-2"><i class="fa-solid fa-key text-amber-400 mr-1"></i>사진 · 이력서 변경 (관리자)</button>
+                <button id="profileAdminBtn" type="button" class="text-[11px] text-slate-400 hover:text-slate-600 underline underline-offset-2"><i class="fa-solid fa-key text-amber-400 mr-1"></i><span data-i18n="profile.admin">사진 · 이력서 변경 (관리자)</span></button>
             </div>
         </header>
 
-        <a id="homeLink" href="#" class="hidden self-start -mb-4 text-xs font-medium text-slate-500 hover:text-blue-600"><i class="fa-solid fa-arrow-left mr-1"></i> 메인 화면으로</a>
+        <a id="homeLink" href="#" class="hidden self-start -mb-4 text-xs font-medium text-slate-500 hover:text-blue-600"><i class="fa-solid fa-arrow-left mr-1"></i> <span data-i18n="nav.home">메인 화면으로</span></a>
 
         <!-- Section Navigation -->
         <nav class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -151,28 +158,28 @@
                 <span class="w-10 h-10 sm:w-14 sm:h-14 flex-shrink-0 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 text-white flex items-center justify-center text-lg sm:text-2xl shadow-md group-hover:scale-105 transition-transform"><i class="fa-solid fa-id-card"></i></span>
                 <span class="min-w-0 flex-1">
                     <span class="block text-base sm:text-lg lg:text-xl leading-tight font-extrabold text-slate-800 group-hover:text-blue-700">Experience</span>
-                    <span class="block text-[11px] sm:text-xs leading-snug text-slate-500">경력 · 학력 · 자격</span>
+                    <span data-i18n="nav.profileSub" class="block text-[11px] sm:text-xs leading-snug text-slate-500">경력 · 학력 · 자격</span>
                 </span>
             </a>
             <a href="#apps" data-nav="apps" class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-blue-200 transition-all">
                 <span class="w-10 h-10 sm:w-14 sm:h-14 flex-shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center text-lg sm:text-2xl shadow-md group-hover:scale-105 transition-transform"><i class="fa-solid fa-mobile-screen-button"></i></span>
                 <span class="min-w-0 flex-1">
                     <span class="block text-base sm:text-lg lg:text-xl leading-tight font-extrabold text-slate-800 group-hover:text-blue-700">My Apps</span>
-                    <span class="block text-[11px] sm:text-xs leading-snug text-slate-500">직접 만든 앱 다운로드</span>
+                    <span data-i18n="nav.appsSub" class="block text-[11px] sm:text-xs leading-snug text-slate-500">직접 만든 앱 다운로드</span>
                 </span>
             </a>
             <a href="#links" data-nav="links" class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-blue-200 transition-all">
                 <span class="w-10 h-10 sm:w-14 sm:h-14 flex-shrink-0 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center text-lg sm:text-2xl shadow-md group-hover:scale-105 transition-transform"><i class="fa-solid fa-bookmark"></i></span>
                 <span class="min-w-0 flex-1">
                     <span class="block text-base sm:text-lg lg:text-xl leading-tight font-extrabold text-slate-800 group-hover:text-blue-700">Resources</span>
-                    <span class="block text-[11px] sm:text-xs leading-snug text-slate-500">유용한 자료 모음</span>
+                    <span data-i18n="nav.linksSub" class="block text-[11px] sm:text-xs leading-snug text-slate-500">유용한 자료 모음</span>
                 </span>
             </a>
             <a href="#board" data-nav="board" class="group flex items-center gap-2.5 sm:gap-4 p-3 sm:p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-blue-200 transition-all">
                 <span class="w-10 h-10 sm:w-14 sm:h-14 flex-shrink-0 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-500 text-white flex items-center justify-center text-lg sm:text-2xl shadow-md group-hover:scale-105 transition-transform"><i class="fa-solid fa-comments"></i></span>
                 <span class="min-w-0 flex-1">
                     <span class="block text-base sm:text-lg lg:text-xl leading-tight font-extrabold text-slate-800 group-hover:text-blue-700">Board</span>
-                    <span class="block text-[11px] sm:text-xs leading-snug text-slate-500">공지 · 방문자 글</span>
+                    <span data-i18n="nav.boardSub" class="block text-[11px] sm:text-xs leading-snug text-slate-500">공지 · 방문자 글</span>
                 </span>
             </a>
         </nav>
@@ -185,16 +192,16 @@
                         <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm">
                             <i class="fa-solid fa-user-gear"></i>
                         </span>
-                        소개 및 인사말
+                        <span data-i18n="about.title">소개 및 인사말</span>
                     </h2>
                     <div class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-3">
-                        <p>
+                        <p data-i18n="about.p1">
                             2000년 금융감독원 입사 이후, 공시심사, 회계감리, 은행/증권 및 자산운용사 검사, 불법금융 대응, 가상자산 감독 등 자본시장의 주요 핵심 분야를 두루 경험해 왔습니다.
                         </p>
-                        <p>
+                        <p data-i18n="about.p2">
                             대규모 사모펀드 환매중단 대응 및 가교운용사 설립, 증권회사 유동성 위기관리, 가상자산사업자 규제체계 기틀 수립 등 시장의 과제들을 현장에서 차근차근 풀어나갔습니다.
                         </p>
-                        <p class="text-slate-500 text-sm italic border-l-2 border-blue-400 pl-3 py-1 bg-slate-50 rounded-r-lg">
+                        <p data-i18n="about.quote" class="text-slate-500 text-sm italic border-l-2 border-blue-400 pl-3 py-1 bg-slate-50 rounded-r-lg">
                             "시장과 감독당국간의 원활한 소통을 통한 상호 신뢰를 기반으로 건전한 자본시장 조성을 위해 노력하고자 합니다."
                         </p>
                     </div>
@@ -207,20 +214,20 @@
                         <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm">
                             <i class="fa-solid fa-graduation-cap"></i>
                         </span>
-                        학력 사항
+                        <span data-i18n="edu.title">학력 사항</span>
                     </h2>
                     <ul class="space-y-3 text-xs sm:text-sm">
                             <li class="pb-2 border-b border-slate-50">
-                                <div class="font-semibold text-slate-800">KAIST 금융전문대학원</div>
-                                <div class="text-slate-500 text-xs">금융학 석사 (2013.02 ~ 2015.02)</div>
+                                <div data-i18n="edu.kaist" class="font-semibold text-slate-800">KAIST 금융전문대학원</div>
+                                <div data-i18n="edu.kaistSub" class="text-slate-500 text-xs">금융학 석사 (2013.02 ~ 2015.02)</div>
                             </li>
                             <li class="pb-2 border-b border-slate-50">
-                                <div class="font-semibold text-slate-800">중앙대학교</div>
-                                <div class="text-slate-500 text-xs">경영학과 학사 (1992.03 ~ 2000.02)</div>
+                                <div data-i18n="edu.cau" class="font-semibold text-slate-800">중앙대학교</div>
+                                <div data-i18n="edu.cauSub" class="text-slate-500 text-xs">경영학과 학사 (1992.03 ~ 2000.02)</div>
                             </li>
                             <li>
-                                <div class="font-semibold text-slate-800">경동고등학교</div>
-                                <div class="text-slate-500 text-xs">졸업 (1989.03 ~ 1992.02)</div>
+                                <div data-i18n="edu.hs" class="font-semibold text-slate-800">경동고등학교</div>
+                                <div data-i18n="edu.hsSub" class="text-slate-500 text-xs">졸업 (1989.03 ~ 1992.02)</div>
                             </li>
                         </ul>
                 </section>
@@ -230,35 +237,35 @@
                         <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-sm">
                             <i class="fa-solid fa-medal"></i>
                         </span>
-                        자격 및 포상
+                        <span data-i18n="award.title">자격 및 포상</span>
                     </h2>
                     <ul class="space-y-3 text-xs sm:text-sm">
                             <li class="flex items-start gap-2.5">
                                 <span class="text-blue-600 mt-0.5"><i class="fa-solid fa-check-circle"></i></span>
                                 <div>
-                                    <div class="font-semibold text-slate-800">한국공인회계사 (KICPA) 합격</div>
+                                    <div data-i18n="award.cpa" class="font-semibold text-slate-800">한국공인회계사 (KICPA) 합격</div>
                                     <div class="text-slate-400 text-xs">1999.09</div>
                                 </div>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-amber-500 mt-0.5"><i class="fa-solid fa-medal"></i></span>
                                 <div>
-                                    <div class="font-semibold text-slate-800">금융위원회위원장 표창</div>
-                                    <div class="text-slate-500 text-xs">금융산업 발전 기여 (2021.12)</div>
+                                    <div data-i18n="award.fsc" class="font-semibold text-slate-800">금융위원회위원장 표창</div>
+                                    <div data-i18n="award.fscSub" class="text-slate-500 text-xs">금융산업 발전 기여 (2021.12)</div>
                                 </div>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-amber-500 mt-0.5"><i class="fa-solid fa-medal"></i></span>
                                 <div>
-                                    <div class="font-semibold text-slate-800">금융감독원장 표창</div>
-                                    <div class="text-slate-500 text-xs">업무유공 (2009.12)</div>
+                                    <div data-i18n="award.fss" class="font-semibold text-slate-800">금융감독원장 표창</div>
+                                    <div data-i18n="award.fssSub" class="text-slate-500 text-xs">업무유공 (2009.12)</div>
                                 </div>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-amber-500 mt-0.5"><i class="fa-solid fa-medal"></i></span>
                                 <div>
-                                    <div class="font-semibold text-slate-800">고등검찰청검사장 표창</div>
-                                    <div class="text-slate-500 text-xs">수사유공 (2008.04)</div>
+                                    <div data-i18n="award.pros" class="font-semibold text-slate-800">고등검찰청검사장 표창</div>
+                                    <div data-i18n="award.prosSub" class="text-slate-500 text-xs">수사유공 (2008.04)</div>
                                 </div>
                             </li>
                         </ul>
@@ -270,24 +277,24 @@
                         <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm">
                             <i class="fa-solid fa-list-check"></i>
                         </span>
-                        주요 수행 업무 분야
+                        <span data-i18n="duty.title">주요 수행 업무 분야</span>
                     </h2>
                     
                     <div class="flex flex-col gap-2">
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
-                            <i class="fa-solid fa-check text-blue-500"></i> 금융회사 검사 (은행 · 증권사 · 운용사 등)
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.1">금융회사 검사 (은행 · 증권사 · 운용사 등)</span>
                         </span>
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
-                            <i class="fa-solid fa-check text-blue-500"></i> 금융회사 상시감시 
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.2">금융회사 상시감시</span>
                         </span>
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
-                            <i class="fa-solid fa-check text-blue-500"></i> 회계제도 및 상장법인 회계감리  
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.3">회계제도 및 상장법인 회계감리</span>
                         </span>
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
-                            <i class="fa-solid fa-check text-blue-500"></i> 가상자산사업자 감독·검사
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.4">가상자산사업자 감독·검사</span>
                         </span>
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
-                            <i class="fa-solid fa-check text-blue-500"></i> 금융투자상품 심사 (주식·채권·유동화증권·펀드 등)
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.5">금융투자상품 심사 (주식·채권·유동화증권·펀드 등)</span>
                         </span>
                     </div>
                 </section>
@@ -299,7 +306,7 @@
                         <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm">
                             <i class="fa-solid fa-award"></i>
                         </span>
-                        주요 업무 수행 실적 등
+                        <span data-i18n="ach.title">주요 업무 수행 실적 등</span>
                     </h2>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -307,11 +314,11 @@
                         <!-- Item 1 -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 hover:border-blue-200 transition-all">
                             <div class="flex items-center justify-between text-xs font-semibold text-blue-600">
-                                <span>사모펀드 관리[상시팀장(자운검)]</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2020년</span>
+                                <span data-i18n="ach.1.role">사모펀드 관리[상시팀장(자운검)]</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2020<span data-i18n="common.yearSuffix">년</span></span>
                             </div>
-                            <h3 class="font-bold text-slate-800 text-sm sm:text-base">대규모 사모펀드 환매중단 사태 대응</h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
+                            <h3 data-i18n="ach.1.title" class="font-bold text-slate-800 text-sm sm:text-base">대규모 사모펀드 환매중단 사태 대응</h3>
+                            <p data-i18n="ach.1.desc" class="text-slate-600 text-xs leading-relaxed">
                                 라임 펀드 등 사모펀드 환매중단 이슈 관련 대응 및 자산의 안정적 수습을 위한 가교 운용사 설립 실무 총괄.
                             </p>
                         </div>
@@ -319,11 +326,11 @@
                         <!-- Item 2 -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 hover:border-blue-200 transition-all">
                             <div class="flex items-center justify-between text-xs font-semibold text-blue-600">
-                                <span>금융질서 확립[불법금융대응팀장(불금단)]</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2021년</span>
+                                <span data-i18n="ach.2.role">금융질서 확립[불법금융대응팀장(불금단)]</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2021<span data-i18n="common.yearSuffix">년</span></span>
                             </div>
-                            <h3 class="font-bold text-slate-800 text-sm sm:text-base">불법사금융 및 무인가금융투자업 감독</h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
+                            <h3 data-i18n="ach.2.title" class="font-bold text-slate-800 text-sm sm:text-base">불법사금융 및 무인가금융투자업 감독</h3>
+                            <p data-i18n="ach.2.desc" class="text-slate-600 text-xs leading-relaxed">
                                 불법금융대응단 팀장으로서 취약계층 대상 민생금융범죄 차단 및 금융소비자 보호 업무 총괄.
                             </p>
                         </div>
@@ -331,11 +338,11 @@
                         <!-- Item 3 -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 hover:border-blue-200 transition-all">
                             <div class="flex items-center justify-between text-xs font-semibold text-blue-600">
-                                <span>시장 안정을 위한 점검[상시팀장(금투검)]</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2022년</span>
+                                <span data-i18n="ach.3.role">시장 안정을 위한 점검[상시팀장(금투검)]</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2022<span data-i18n="common.yearSuffix">년</span></span>
                             </div>
-                            <h3 class="font-bold text-slate-800 text-sm sm:text-base">레고랜드 사태 및 증권사 유동성 위기 대응</h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
+                            <h3 data-i18n="ach.3.title" class="font-bold text-slate-800 text-sm sm:text-base">레고랜드 사태 및 증권사 유동성 위기 대응</h3>
+                            <p data-i18n="ach.3.desc" class="text-slate-600 text-xs leading-relaxed">
                                 단기 자금시장 경색 상황에서 증권사 유동성 리스크 상시감시 체계 작동 및 실시간 위기 모니터링 수행.
                             </p>
                         </div>
@@ -343,11 +350,11 @@
                         <!-- Item 4 -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 hover:border-blue-200 transition-all">
                             <div class="flex items-center justify-between text-xs font-semibold text-blue-600">
-                                <span>운용사 검사기획 등[기획팀장(자운검)]</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2023년</span>
+                                <span data-i18n="ach.4.role">운용사 검사기획 등[기획팀장(자운검)]</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2023<span data-i18n="common.yearSuffix">년</span></span>
                             </div>
-                            <h3 class="font-bold text-slate-800 text-sm sm:text-base">운용사 대주주 등의 사익추구 검사 기획 등</h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
+                            <h3 data-i18n="ach.4.title" class="font-bold text-slate-800 text-sm sm:text-base">운용사 대주주 등의 사익추구 검사 기획 등</h3>
+                            <p data-i18n="ach.4.desc" class="text-slate-600 text-xs leading-relaxed">
                                 자산운용사 대주주 임직원의 사익추구 검사 기획 및 제재 업무 등 부서총괄 팀장.
                             </p>
                         </div>
@@ -355,11 +362,11 @@
                         <!-- Item 5 -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 hover:border-blue-200 transition-all">
                             <div class="flex items-center justify-between text-xs font-semibold text-blue-600">
-                                <span>가상자산 감독체계 수립[국장(가상감)]</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2024년</span>
+                                <span data-i18n="ach.5.role">가상자산 감독체계 수립[국장(가상감)]</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2024<span data-i18n="common.yearSuffix">년</span></span>
                             </div>
-                            <h3 class="font-bold text-slate-800 text-sm sm:text-base">VASP에 대한 감독/검사</h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
+                            <h3 data-i18n="ach.5.title" class="font-bold text-slate-800 text-sm sm:text-base">VASP에 대한 감독/검사</h3>
+                            <p data-i18n="ach.5.desc" class="text-slate-600 text-xs leading-relaxed">
                                 가상자산이용자보호법 관련 감독·검사, 시장감시 체계 구축 등 가상자산산업의 본격적인 제도화 기틀 마련.
                             </p>
                         </div>
@@ -367,11 +374,11 @@
                         <!-- Item 6 -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 hover:border-blue-200 transition-all">
                             <div class="flex items-center justify-between text-xs font-semibold text-blue-600">
-                                <span>운용사/증권사 검사[국장(금투검2국)]</span>
-                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2025년</span>
+                                <span data-i18n="ach.6.role">운용사/증권사 검사[국장(금투검2국)]</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">2025<span data-i18n="common.yearSuffix">년</span></span>
                             </div>
-                            <h3 class="font-bold text-slate-800 text-sm sm:text-base">운용사 검사 및 증권사 전산 검사</h3>
-                            <p class="text-slate-600 text-xs leading-relaxed">
+                            <h3 data-i18n="ach.6.title" class="font-bold text-slate-800 text-sm sm:text-base">운용사 검사 및 증권사 전산 검사</h3>
+                            <p data-i18n="ach.6.desc" class="text-slate-600 text-xs leading-relaxed">
                                 ETF/MMF 등 공모펀드 운용의 적정성, 증권회사의 전산시스템 구축/운용의 적정성 등 검사 총괄.
                             </p>
                         </div>
@@ -386,9 +393,9 @@
                             <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm">
                                 <i class="fa-solid fa-clock-rotate-left"></i>
                             </span>
-                            전체 경력 사항
+                            <span data-i18n="career.title">전체 경력 사항</span>
                         </h2>
-                        <span class="text-xs text-slate-400 font-medium">1999년 ~ 현재</span>
+                        <span data-i18n="career.range" class="text-xs text-slate-400 font-medium">1999년 ~ 현재</span>
                     </div>
 
                     <!-- Timeline items -->
@@ -398,126 +405,126 @@
                         <div class="relative group">
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-blue-600 ring-4 ring-blue-100"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-sm sm:text-base">
+                                <h3 data-i18n="career.now" class="font-bold text-slate-800 text-sm sm:text-base">
                                     한국거래소(시장감시본부) 파견<span class="text-xs font-normal text-blue-600 bg-blue-50 px-2 py-0.5 rounded ml-1">현재</span>
                                 </h3>
-                                <time class="text-xs text-slate-400 font-medium">2025.12 ~ 현재</time>
+                                <time data-i18n="career.nowTime" class="text-xs text-slate-400 font-medium">2025.12 ~ 현재</time>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">금융감독원 파견협력관</p>
+                            <p data-i18n="career.nowSub" class="text-xs sm:text-sm text-slate-600 mt-0.5">금융감독원 파견협력관</p>
                         </div>
 
                         <!-- 2024.12 - 2025.12 -->
                         <div class="relative group">
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-slate-300 group-hover:bg-blue-500 transition-colors"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-sm sm:text-base">금융감독원 금융투자검사2국장</h3>
+                                <h3 data-i18n="career.c1" class="font-bold text-slate-800 text-sm sm:text-base">금융감독원 금융투자검사2국장</h3>
                                 <time class="text-xs text-slate-400 font-medium">2024.12 ~ 2025.12</time>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">금융투자회사 검사 및 감독업무 총괄</p>
+                            <p data-i18n="career.c1Sub" class="text-xs sm:text-sm text-slate-600 mt-0.5">금융투자회사 검사 및 감독업무 총괄</p>
                         </div>
 
                         <!-- 2024.01 - 2024.12 -->
                         <div class="relative group">
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-slate-300 group-hover:bg-blue-500 transition-colors"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-sm sm:text-base">금융감독원 가상자산감독국장</h3>
+                                <h3 data-i18n="career.c2" class="font-bold text-slate-800 text-sm sm:text-base">금융감독원 가상자산감독국장</h3>
                                 <time class="text-xs text-slate-400 font-medium">2024.01 ~ 2024.12</time>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">가상자산사업자 감독 및 규제 체계 구축 적용</p>
+                            <p data-i18n="career.c2Sub" class="text-xs sm:text-sm text-slate-600 mt-0.5">가상자산사업자 감독 및 규제 체계 구축 적용</p>
                         </div>
 
                         <!-- 2023.01 - 2024.01 -->
                         <div class="relative group">
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-slate-300 group-hover:bg-blue-500 transition-colors"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-sm">금융감독원 자산운용검사2국</h3>
+                                <h3 data-i18n="career.c3" class="font-bold text-slate-800 text-sm">금융감독원 자산운용검사2국</h3>
                                 <time class="text-xs text-slate-400 font-medium">2023.01 ~ 2024.01</time>
                             </div>
-                            <p class="text-xs text-slate-600">자산운용기획팀장</p>
+                            <p data-i18n="career.c3Sub" class="text-xs text-slate-600">자산운용기획팀장</p>
                         </div>
 
                         <!-- 2022.02 - 2023.01 -->
                         <div class="relative group">
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-slate-300 group-hover:bg-blue-500 transition-colors"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-sm">금융감독원 금융투자검사국</h3>
+                                <h3 data-i18n="career.c4" class="font-bold text-slate-800 text-sm">금융감독원 금융투자검사국</h3>
                                 <time class="text-xs text-slate-400 font-medium">2022.02 ~ 2023.01</time>
                             </div>
-                            <p class="text-xs text-slate-600">상시감시팀장 (레고랜드 사태 등 유동성 대응)</p>
+                            <p data-i18n="career.c4Sub" class="text-xs text-slate-600">상시감시팀장 (레고랜드 사태 등 유동성 대응)</p>
                         </div>
 
                         <!-- 2021.02 - 2022.02 -->
                         <div class="relative group">
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-slate-300 group-hover:bg-blue-500 transition-colors"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-sm">금융감독원 불법금융대응단</h3>
+                                <h3 data-i18n="career.c5" class="font-bold text-slate-800 text-sm">금융감독원 불법금융대응단</h3>
                                 <time class="text-xs text-slate-400 font-medium">2021.02 ~ 2022.02</time>
                             </div>
-                            <p class="text-xs text-slate-600">불법사금융대응팀장</p>
+                            <p data-i18n="career.c5Sub" class="text-xs text-slate-600">불법사금융대응팀장</p>
                         </div>
 
                         <!-- 2020.02 - 2021.02 -->
                         <div class="relative group">
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-slate-300 group-hover:bg-blue-500 transition-colors"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-sm">금융감독원 자산운용검사국</h3>
+                                <h3 data-i18n="career.c6" class="font-bold text-slate-800 text-sm">금융감독원 자산운용검사국</h3>
                                 <time class="text-xs text-slate-400 font-medium">2020.02 ~ 2021.02</time>
                             </div>
-                            <p class="text-xs text-slate-600">상시감시팀장 (라임 등 사모펀드 관리 가교운용사 설립)</p>
+                            <p data-i18n="career.c6Sub" class="text-xs text-slate-600">상시감시팀장 (라임 등 사모펀드 관리 가교운용사 설립)</p>
                         </div>
 
                         <!-- 2019.02 - 2020.02 -->
                         <div class="relative group">
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-slate-300 group-hover:bg-blue-500 transition-colors"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-sm">금융감독원 공시심사실</h3>
+                                <h3 data-i18n="career.c7" class="font-bold text-slate-800 text-sm">금융감독원 공시심사실</h3>
                                 <time class="text-xs text-slate-400 font-medium">2019.02 ~ 2020.02</time>
                             </div>
-                            <p class="text-xs text-slate-600">공시심사2팀장</p>
+                            <p data-i18n="career.c7Sub" class="text-xs text-slate-600">공시심사2팀장</p>
                         </div>
 
                         <!-- 2018.02 - 2019.02 -->
                         <div class="relative group">
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-slate-300 group-hover:bg-blue-500 transition-colors"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-sm">금융감독원 경남지원</h3>
+                                <h3 data-i18n="career.c8" class="font-bold text-slate-800 text-sm">금융감독원 경남지원</h3>
                                 <time class="text-xs text-slate-400 font-medium">2018.02 ~ 2019.02</time>
                             </div>
-                            <p class="text-xs text-slate-600">소비자보호팀장</p>
+                            <p data-i18n="career.c8Sub" class="text-xs text-slate-600">소비자보호팀장</p>
                         </div>
 
                         <!-- Earlier roles -->
                         <div class="pt-2 space-y-3 text-xs text-slate-600 border-t border-slate-100">
                             <div class="flex justify-between items-center">
-                                <span><strong>금융감독원 공시심사실, 광주지원, 자산운용감독실</strong></span>
+                                <span data-i18n="career.e1"><strong>금융감독원 공시심사실, 광주지원, 자산운용감독실</strong></span>
                                 <span class="text-slate-400 font-medium">2015.01 ~ 2018.02</span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span><strong>국내 학술연수 파견 (KAIST 금융전문대학원)</strong></span>
+                                <span data-i18n="career.e2"><strong>국내 학술연수 파견 (KAIST 금융전문대학원)</strong></span>
                                 <span class="text-slate-400 font-medium">2013.02 ~ 2015.01</span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span><strong>금융감독원 특수은행검사국, 회계제도실</strong></span>
+                                <span data-i18n="career.e3"><strong>금융감독원 특수은행검사국, 회계제도실</strong></span>
                                 <span class="text-slate-400 font-medium">2008.06 ~ 2013.02</span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span><strong>삼성비자금 의혹관련 특별검사 파견</strong></span>
+                                <span data-i18n="career.e4"><strong>삼성비자금 의혹관련 특별검사 파견</strong></span>
                                 <span class="text-slate-400 font-medium">2008.01 ~ 2008.06</span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span><strong>금융감독원 은행검사2국 (검사팀)</strong></span>
+                                <span data-i18n="career.e5"><strong>금융감독원 은행검사2국 (검사팀)</strong></span>
                                 <span class="text-slate-400 font-medium">2007.04 ~ 2008.01</span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span><strong>서울중앙지방검찰청 파견 (금융조세조사부)</strong></span>
+                                <span data-i18n="career.e6"><strong>서울중앙지방검찰청 파견 (금융조세조사부)</strong></span>
                                 <span class="text-slate-400 font-medium">2006.04 ~ 2007.04</span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span><strong>금융감독원 공시심사실, 조사감리실, 공시감독국, 회계감독국</strong></span>
+                                <span data-i18n="career.e7"><strong>금융감독원 공시심사실, 조사감리실, 공시감독국, 회계감독국</strong></span>
                                 <span class="text-slate-400 font-medium">2000.01 ~ 2006.04</span>
                             </div>
                             <div class="flex justify-between items-center text-slate-500">
-                                <span><strong>안건회계법인</strong></span>
+                                <span data-i18n="career.e8"><strong>안건회계법인</strong></span>
                                 <span class="text-slate-400 font-medium">1999.10 ~ 1999.12</span>
                             </div>
                         </div>
@@ -539,16 +546,16 @@
                 </h2>
                 <div class="flex items-center gap-2">
                     <button id="adminAppsBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-key text-amber-500"></i> 앱 선택 (관리자)
+                        <span class="contents" data-i18n="apps.admin"><i class="fa-solid fa-key text-amber-500"></i> 앱 선택 (관리자)</span>
                     </button>
                     <a href="https://github.com/hdlee73?tab=repositories" target="_blank" rel="noopener" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 font-medium transition-all flex items-center gap-1.5">
-                        <i class="fa-brands fa-github"></i> GitHub 전체 보기
+                        <span class="contents" data-i18n="apps.github"><i class="fa-brands fa-github"></i> GitHub 전체 보기</span>
                     </a>
                 </div>
             </div>
-            <p class="text-xs text-slate-500 mb-5">직접 만든 공개 앱입니다. 각 앱의 <strong>최신 릴리스</strong>를 바로 내려받을 수 있습니다.</p>
+            <p data-i18n="apps.intro" class="text-xs text-slate-500 mb-5">직접 만든 공개 앱입니다. 각 앱의 <strong>최신 릴리스</strong>를 바로 내려받을 수 있습니다.</p>
             <div id="appList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <p class="col-span-full text-xs text-slate-400 text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i> 앱 정보를 불러오는 중...</p>
+                <p data-i18n="apps.loading" class="col-span-full text-xs text-slate-400 text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i> 앱 정보를 불러오는 중...</p>
             </div>
         </section>
 
@@ -562,24 +569,24 @@
                     Resources
                 </h2>
                 <button id="linkAdminBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium transition-all flex items-center gap-1.5">
-                    <i class="fa-solid fa-key text-amber-500"></i> 링크 관리 (관리자)
+                    <span class="contents" data-i18n="links.admin"><i class="fa-solid fa-key text-amber-500"></i> 링크 관리 (관리자)</span>
                 </button>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
                 <div id="linkFilters" class="flex flex-wrap gap-2 flex-1"></div>
                 <div class="relative sm:w-56">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input id="linkSearch" type="search" placeholder="제목·요약·태그 검색"
+                    <input id="linkSearch" type="search" placeholder="제목·요약·태그 검색" data-i18n-attr="placeholder=links.search"
                            class="w-full text-xs pl-8 pr-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                 </div>
             </div>
             <div id="linkSubFilters" class="hidden flex flex-wrap gap-2 mb-5"></div>
             <div id="linkList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <p class="col-span-full text-xs text-slate-400 text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i> 자료를 불러오는 중...</p>
+                <p data-i18n="links.loading" class="col-span-full text-xs text-slate-400 text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i> 자료를 불러오는 중...</p>
             </div>
             <div class="text-center mt-5">
                 <button id="linkMore" type="button" class="hidden px-4 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 text-xs font-medium transition-all">
-                    더 보기 <i class="fa-solid fa-chevron-down ml-1"></i>
+                    <span data-i18n="links.more">더 보기 <i class="fa-solid fa-chevron-down ml-1"></i></span>
                 </button>
             </div>
         </section>
@@ -592,14 +599,14 @@
                         <span class="w-8 h-8 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center text-sm">
                             <i class="fa-solid fa-bullhorn"></i>
                         </span>
-                        공지사항
+                        <span data-i18n="board.notices">공지사항</span>
                     </h2>
                     <button id="boardAdminBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-key text-amber-500"></i> 게시판 관리 (관리자)
+                        <span class="contents" data-i18n="board.admin"><i class="fa-solid fa-key text-amber-500"></i> 게시판 관리 (관리자)</span>
                     </button>
                 </div>
                 <ul id="noticeList" class="divide-y divide-slate-100">
-                    <li class="text-xs text-slate-400 text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i> 불러오는 중...</li>
+                    <li data-i18n="board.loading" class="text-xs text-slate-400 text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i> 불러오는 중...</li>
                 </ul>
             </div>
 
@@ -609,34 +616,34 @@
                         <span class="w-8 h-8 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center text-sm">
                             <i class="fa-solid fa-comments"></i>
                         </span>
-                        방문자 게시판
+                        <span data-i18n="board.guestbook">방문자 게시판</span>
                     </h2>
                     <div class="flex gap-2">
                         <button id="boardRefreshBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-rotate"></i> 새로고침
+                            <span class="contents" data-i18n="board.refresh"><i class="fa-solid fa-rotate"></i> 새로고침</span>
                         </button>
                         <button id="boardWriteBtn" type="button" class="hidden text-xs px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-medium transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-pen"></i> 글쓰기
+                            <span class="contents" data-i18n="board.write"><i class="fa-solid fa-pen"></i> 글쓰기</span>
                         </button>
                     </div>
                 </div>
-                <p class="text-xs text-slate-500 mb-5">로그인 없이 누구나 글을 남길 수 있습니다. 욕설·광고 글은 관리자가 지웁니다.</p>
+                <p data-i18n="board.desc" class="text-xs text-slate-500 mb-5">로그인 없이 누구나 글을 남길 수 있습니다. 욕설·광고 글은 관리자가 지웁니다.</p>
                 <p id="boardActStatus" class="text-[10px] text-slate-400 -mt-3 mb-4 break-words"></p>
                 <div id="boardWriteBox" class="hidden mb-5 rounded-2xl border border-violet-100 bg-violet-50/40 overflow-hidden">
-                    <iframe id="boardFormFrame" title="방문자 글쓰기" class="w-full h-[640px] bg-white" loading="lazy"></iframe>
+                    <iframe id="boardFormFrame" title="방문자 글쓰기" data-i18n-attr="title=board.formTitle" class="w-full h-[640px] bg-white" loading="lazy"></iframe>
                 </div>
                 <ul id="boardPostList" class="divide-y divide-slate-100">
-                    <li class="text-xs text-slate-400 text-center py-6">방문자 게시판을 준비하고 있습니다.</li>
+                    <li data-i18n="board.preparing" class="text-xs text-slate-400 text-center py-6">방문자 게시판을 준비하고 있습니다.</li>
                 </ul>
             </div>
         </section>
 
         <!-- Footer -->
         <footer class="text-center py-6 text-xs text-slate-400 border-t border-slate-200/60 space-y-1.5">
-            <p class="font-semibold text-slate-500">이현덕 홈페이지 <span data-site-version class="ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px]"></span></p>
-            <p>만든이: 이현덕 (<a href="mailto:hdlee73@gmail.com" class="hover:text-blue-600">hdlee73@gmail.com</a>)
-                · <button id="changelogBtn" type="button" class="hover:text-blue-600 underline underline-offset-2">업데이트 내역</button></p>
-            <p>© 2026 이현덕 (HYUN DUK LEE). All rights reserved.</p>
+            <p class="font-semibold text-slate-500"><span data-i18n="footer.name">이현덕 홈페이지</span> <span data-site-version class="ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px]"></span></p>
+            <p><span data-i18n="footer.by">만든이</span>: <span data-i18n="footer.byName">이현덕</span> (<a href="mailto:hdlee73@gmail.com" class="hover:text-blue-600">hdlee73@gmail.com</a>)
+                · <button id="changelogBtn" type="button" class="hover:text-blue-600 underline underline-offset-2" data-i18n="footer.changelog">업데이트 내역</button></p>
+            <p data-i18n="footer.copy">© 2026 이현덕 (HYUN DUK LEE). All rights reserved.</p>
         </footer>
 
     </div>
@@ -677,7 +684,7 @@
             <!-- Selection panel -->
             <div id="adminPanelView" class="hidden space-y-3">
                 <div class="flex items-center justify-between text-[11px] text-slate-500">
-                    <span>체크한 앱만 보이며, 화살표로 순서를 바꾸고 칸에 소개를 씁니다.</span>
+                    <span>체크한 앱만 보이며, 화살표로 순서를 바꾸고 칸에 소개를 씁니다. 두 번째 칸은 영문 화면용 소개입니다.</span>
                     <span id="adminSelectedCount" class="flex-shrink-0 font-semibold text-blue-600"></span>
                 </div>
                 <ul id="adminAppList" class="space-y-1.5"></ul>
@@ -719,6 +726,13 @@
                     <label for="adminNoticeTitle" class="block text-xs font-semibold text-slate-700">공지 쓰기</label>
                     <input id="adminNoticeTitle" type="text" placeholder="제목" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <textarea id="adminNoticeBody" rows="5" placeholder="내용 (줄바꿈 그대로 표시됩니다)" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"></textarea>
+                    <details class="text-[11px] text-slate-500">
+                        <summary class="cursor-pointer hover:text-blue-600">영문 공지 (선택, 영문 화면에 보임)</summary>
+                        <div class="space-y-2 mt-2">
+                            <input id="adminNoticeTitleEn" type="text" lang="en" placeholder="English title (비워 두면 한국어 제목을 보여줍니다)" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <textarea id="adminNoticeBodyEn" rows="4" lang="en" placeholder="English body (비워 두면 한국어 내용을 보여줍니다)" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"></textarea>
+                        </div>
+                    </details>
                     <label class="flex items-center gap-2 text-[11px] text-slate-600"><input id="adminNoticePinned" type="checkbox" class="w-4 h-4 accent-blue-600"> 맨 위에 고정</label>
                     <button id="adminNoticeAddBtn" type="button" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-medium"><i class="fa-solid fa-pen mr-1"></i> 공지 올리기</button>
                 </div>
@@ -813,12 +827,12 @@
     <div id="changelogModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity duration-200 px-4">
         <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl space-y-4 max-h-[80vh] overflow-y-auto">
             <div class="flex items-center justify-between">
-                <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-blue-500"></i> 업데이트 내역</h3>
-                <button data-close type="button" class="text-slate-400 hover:text-slate-600" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+                <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-blue-500"></i> <span data-i18n="changelog.title">업데이트 내역</span></h3>
+                <button data-close type="button" class="text-slate-400 hover:text-slate-600" aria-label="닫기" data-i18n-attr="aria-label=common.close"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <p class="text-[11px] text-slate-400">현재 보고 계신 버전: <span data-site-version></span> · 새 버전이 배포되면 화면 상단에 새로고침 안내가 표시됩니다.</p>
+            <p class="text-[11px] text-slate-400"><span data-i18n="changelog.current">현재 보고 계신 버전:</span> <span data-site-version></span> <span data-i18n="changelog.note">· 새 버전이 배포되면 화면 상단에 새로고침 안내가 표시됩니다.</span></p>
             <div id="changelogList" class="space-y-4">
-                <p class="text-xs text-slate-400">불러오는 중...</p>
+                <p data-i18n="changelog.loading" class="text-xs text-slate-400">불러오는 중...</p>
             </div>
         </div>
     </div>
@@ -841,7 +855,8 @@
             }, 3000);
         }
     </script>
-    <script src="assets/site.js?v=2.11.5"></script>
-    <script src="assets/admin.js?v=2.11.5"></script>
+    <script src="assets/i18n.js?v=2.12.0"></script>
+    <script src="assets/site.js?v=2.12.0"></script>
+    <script src="assets/admin.js?v=2.12.0"></script>
 </body>
 </html>

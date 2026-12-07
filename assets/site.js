@@ -3,6 +3,8 @@
     const GITHUB_OWNER = 'hdlee73';
     const SITE_VERSION = document.querySelector('meta[name="site-version"]')?.content || '0.0.0';
     const LINKS_PAGE_SIZE = 9;
+    // 한글/영문 전환(assets/i18n.js). i18n.js 가 없으면 한국어로 보인다.
+    const L = (ko, en) => (window.hdleeI18n?.lang === 'en' ? en : ko);
 
     const esc = (text) => String(text ?? '')
         .replace(/&/g, '&amp;')
@@ -51,7 +53,7 @@
             `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px]">#${esc(t)}</span>`).join('');
         const otherAssets = rel && rel.assets.length > 1
             ? `<details class="text-[11px] text-slate-500">
-                   <summary class="cursor-pointer hover:text-blue-600">다른 파일 ${rel.assets.length - 1}개</summary>
+                   <summary class="cursor-pointer hover:text-blue-600">${L(`다른 파일 ${rel.assets.length - 1}개`, `${rel.assets.length - 1} other file${rel.assets.length > 2 ? 's' : ''}`)}</summary>
                    <ul class="mt-1.5 space-y-1">
                        ${rel.assets.filter((a) => a.name !== rel.primaryAsset).map((a) => `
                            <li><a href="${safeUrl(a.url)}" class="hover:text-blue-600 hover:underline break-all"><i class="fa-solid fa-file-arrow-down mr-1"></i>${esc(a.name)}</a>
@@ -60,6 +62,8 @@
                </details>`
             : '';
 
+        // 영문 화면에서는 관리자가 적은 영문 소개(descriptionEn)를 쓰고, 없으면 한국어 소개를 그대로 보여준다.
+        const description = L(app.description, app.descriptionEn || app.description);
         return `
             <article class="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition-all flex flex-col gap-3">
                 <div class="flex items-start justify-between gap-3">
@@ -77,24 +81,24 @@
                     </div>
                     ${rel ? `<span class="flex-shrink-0 text-[11px] font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">${esc(rel.tag)}</span>` : ''}
                 </div>
-                <p class="text-slate-600 text-xs leading-relaxed flex-1 whitespace-pre-line">${esc(app.description) || '<span class="text-slate-400">설명이 아직 없습니다.</span>'}</p>
+                <p class="text-slate-600 text-xs leading-relaxed flex-1 whitespace-pre-line">${esc(description) || `<span class="text-slate-400">${L('설명이 아직 없습니다.', 'No description yet.')}</span>`}</p>
                 ${topics ? `<div class="flex flex-wrap gap-1">${topics}</div>` : ''}
-                ${rel ? `<p class="text-[11px] text-slate-400">최신 릴리스 ${fmtDate(rel.publishedAt)}${primary ? ` · ${esc(primary.name)} ${fmtSize(primary.size)}` : ''}</p>` : ''}
+                ${rel ? `<p class="text-[11px] text-slate-400">${L('최신 릴리스', 'Latest release')} ${fmtDate(rel.publishedAt)}${primary ? ` · ${esc(primary.name)} ${fmtSize(primary.size)}` : ''}</p>` : ''}
                 <div class="flex flex-wrap gap-2 pt-1">
                     ${downloadUrl
                         ? `<a href="${safeUrl(downloadUrl)}" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium shadow-sm transition-all">
-                               <i class="fa-solid fa-download"></i> 최신 버전 다운로드</a>`
+                               <i class="fa-solid fa-download"></i> ${L('최신 버전 다운로드', 'Download latest')}</a>`
                         : app.homepage
                             ? `<a href="${safeUrl(app.homepage)}" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium shadow-sm transition-all">
-                                   <i class="fa-solid fa-arrow-up-right-from-square"></i> 웹사이트 열기</a>`
+                                   <i class="fa-solid fa-arrow-up-right-from-square"></i> ${L('웹사이트 열기', 'Open website')}</a>`
                             : `<span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-200 text-slate-500 text-xs font-medium">
-                                   <i class="fa-solid fa-hourglass-half"></i> 릴리스 준비 중</span>`}
+                                   <i class="fa-solid fa-hourglass-half"></i> ${L('릴리스 준비 중', 'Release coming soon')}</span>`}
                     ${rel ? `<a href="${safeUrl(rel.url)}" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 text-slate-600 text-xs font-medium transition-all">
-                               <i class="fa-solid fa-scroll"></i> 릴리스 노트</a>` : ''}
+                               <i class="fa-solid fa-scroll"></i> ${L('릴리스 노트', 'Release notes')}</a>` : ''}
                     <a href="${safeUrl(app.url)}" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 text-slate-600 text-xs font-medium transition-all">
                         <i class="fa-brands fa-github"></i> GitHub</a>
                     ${app.homepage && downloadUrl ? `<a href="${safeUrl(app.homepage)}" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 text-slate-600 text-xs font-medium transition-all">
-                        <i class="fa-solid fa-globe"></i> 홈페이지</a>` : ''}
+                        <i class="fa-solid fa-globe"></i> ${L('홈페이지', 'Website')}</a>` : ''}
                 </div>
                 ${otherAssets}
             </article>`;
@@ -143,24 +147,41 @@
         if (changed) list.innerHTML = apps.map(appCard).join('');
     }
 
-    async function renderApps() {
+    let appsData = null;   // 언어를 바꿀 때 다시 그리려고 불러온 목록을 둔다
+    let appsFailed = false;
+
+    function drawApps() {
         const list = document.getElementById('appList');
         const meta = document.getElementById('appMeta');
-        if (!list) return;
+        const apps = appsData?.apps || [];
+        if (!apps.length) {
+            list.innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-6">${L('공개된 앱이 아직 없습니다.', 'No public apps yet.')}</p>`;
+            meta.textContent = '';
+            return;
+        }
+        list.innerHTML = apps.map(appCard).join('');
+        meta.textContent = appsData.updatedAt
+            ? L(`${apps.length}개 · ${fmtDate(appsData.updatedAt)} 기준`, `${apps.length} apps · as of ${fmtDate(appsData.updatedAt)}`)
+            : L(`${apps.length}개`, `${apps.length} apps`);
+    }
+
+    function appsError() {
+        document.getElementById('appList').innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-6">
+                ${L('앱 정보를 불러오지 못했습니다.', 'Could not load the app list.')} <a class="text-blue-600 hover:underline" href="https://github.com/${GITHUB_OWNER}?tab=repositories" target="_blank" rel="noopener">${L('GitHub에서 보기', 'View on GitHub')}</a></p>`;
+    }
+
+    async function renderApps() {
+        const list = document.getElementById('appList');
+        if (!list || !document.getElementById('appMeta')) return;
         try {
-            const data = await fetchJson('data/apps.json');
-            const apps = data.apps || [];
-            if (!apps.length) {
-                list.innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-6">공개된 앱이 아직 없습니다.</p>`;
-                return;
-            }
-            list.innerHTML = apps.map(appCard).join('');
-            meta.textContent = data.updatedAt ? `${apps.length}개 · ${fmtDate(data.updatedAt)} 기준` : `${apps.length}개`;
-            refreshLive(apps, list);
+            appsData = await fetchJson('data/apps.json');
+            drawApps();
+            if (appsData.apps?.length) refreshLive(appsData.apps, list);
         } catch (e) {
             console.warn(e);
-            list.innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-6">
-                앱 정보를 불러오지 못했습니다. <a class="text-blue-600 hover:underline" href="https://github.com/${GITHUB_OWNER}?tab=repositories" target="_blank" rel="noopener">GitHub에서 보기</a></p>`;
+            appsData = null;
+            appsFailed = true;
+            appsError();
         }
     }
 
@@ -178,6 +199,11 @@
         return '기타자료';
     };
     const catOf = groupOf;
+    // 분류 이름은 데이터에서 한국어로 쓰고, 화면에만 영어로 보여준다. 세부분류는 관리자가 지은 이름이라 알려진 것만 바꾼다.
+    const GROUP_EN = { '전체': 'All', '참고자료': 'References', '유튜브 링크': 'YouTube', '블로그 링크': 'Blogs', '기타자료': 'Others' };
+    const SUB_EN = { '업무참고': 'Work references', '바이브코딩': 'Vibe coding', '영어': 'English', '경제': 'Economy' };
+    const groupLabel = (g) => L(g, GROUP_EN[g] || g);
+    const subLabel = (x) => L(x, SUB_EN[x] || GROUP_EN[x] || x);
     const linkState = { all: [], categories: { groups: [] }, category: '전체', sub: '전체', query: '', shown: LINKS_PAGE_SIZE };
     const groupConfig = (name) => linkState.categories.groups?.find((g) => g.name === name) || { name, sort: 'newest', subs: [] };
 
@@ -219,7 +245,7 @@
             return `<li class="flex items-start gap-2">
                         <a href="${href}" target="_blank" rel="noopener" class="flex-1 min-w-0 flex items-start gap-2.5 py-2.5 text-sm text-slate-700 hover:text-blue-600">
                             <i class="${fileIcon(f.name, f.folder)} w-4 text-center flex-shrink-0 mt-0.5"></i><span class="min-w-0 break-words">${esc(f.name)}</span></a>
-                        ${dl ? `<a href="${dl}" target="_blank" rel="noopener" title="다운로드" aria-label="${esc(f.name)} 다운로드" class="flex-shrink-0 w-8 h-8 mt-1 grid place-items-center rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-50"><i class="fa-solid fa-download text-xs"></i></a>` : ''}
+                        ${dl ? `<a href="${dl}" target="_blank" rel="noopener" title="${L('다운로드', 'Download')}" aria-label="${esc(L(`${f.name} 다운로드`, `Download ${f.name}`))}" class="flex-shrink-0 w-8 h-8 mt-1 grid place-items-center rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-50"><i class="fa-solid fa-download text-xs"></i></a>` : ''}
                     </li>`;
         };
         const rows = files.slice(0, DRIVE_FILES_SHOWN).map(row).join('');
@@ -229,7 +255,7 @@
                     <details class="drive-more border-t border-slate-50">
                         <summary class="list-none cursor-pointer select-none py-2.5 text-xs font-medium text-blue-600 hover:text-blue-700 flex items-center gap-1.5">
                             <i class="fa-solid fa-chevron-down text-[10px] drive-more-icon"></i>
-                            <span class="drive-more-closed">외 ${rest.length}개 더 보기</span><span class="drive-more-open">접기</span>
+                            <span class="drive-more-closed">${L(`외 ${rest.length}개 더 보기`, `Show ${rest.length} more`)}</span><span class="drive-more-open">${L('접기', 'Show less')}</span>
                         </summary>
                         <ul class="divide-y divide-slate-50 border-t border-slate-50">${rest.map(row).join('')}</ul>
                     </details>` : '';
@@ -238,7 +264,7 @@
                 ${link.title && link.title !== catOf(link) ? `<h4 class="font-bold text-slate-800 text-sm">${esc(link.title)}</h4>` : ''}
                 ${link.summary ? `<p class="text-slate-600 text-xs leading-relaxed">${esc(link.summary)}</p>` : ''}
                 <div class="rounded-xl bg-white border border-slate-100 px-4">
-                    <div class="text-[11px] font-semibold text-slate-400 pt-3">첨부파일 ${files.length}개</div>
+                    <div class="text-[11px] font-semibold text-slate-400 pt-3">${L(`첨부파일 ${files.length}개`, `${files.length} attachment${files.length === 1 ? '' : 's'}`)}</div>
                     <ul class="divide-y divide-slate-50">${rows}</ul>
                     ${more || '<div class="pb-1"></div>'}
                 </div>
@@ -267,7 +293,7 @@
                                 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
                     <div class="p-4 space-y-2 flex-1 flex flex-col">
-                        <span class="self-start text-[10px] font-semibold bg-red-100 text-red-600 px-2 py-0.5 rounded-full"><i class="fa-brands fa-youtube mr-1"></i>${esc(catOf(link))}</span>
+                        <span class="self-start text-[10px] font-semibold bg-red-100 text-red-600 px-2 py-0.5 rounded-full"><i class="fa-brands fa-youtube mr-1"></i>${esc(groupLabel(catOf(link)))}</span>
                         <a href="${safeUrl(link.url)}" target="_blank" rel="noopener" class="font-bold text-slate-800 text-sm leading-snug hover:text-blue-600 line-clamp-2">${esc(link.title)}</a>
                         ${link.summary ? `<p class="text-slate-600 text-xs leading-relaxed line-clamp-3">${esc(link.summary)}</p>` : ''}
                         ${tags ? `<div class="flex flex-wrap gap-1">${tags}</div>` : ''}
@@ -277,8 +303,8 @@
         }
 
         const badge = link.type === 'blog'
-            ? `<span class="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full"><i class="fa-solid fa-pen-nib mr-1"></i>${esc(catOf(link))}</span>`
-            : `<span class="text-[10px] font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full"><i class="fa-solid fa-link mr-1"></i>${esc(catOf(link))}</span>`;
+            ? `<span class="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full"><i class="fa-solid fa-pen-nib mr-1"></i>${esc(groupLabel(catOf(link)))}</span>`
+            : `<span class="text-[10px] font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full"><i class="fa-solid fa-link mr-1"></i>${esc(groupLabel(catOf(link)))}</span>`;
         return `
             <article class="rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 overflow-hidden flex flex-col transition-all">
                 ${link.image ? `
@@ -294,7 +320,7 @@
                     <div class="mt-auto pt-1 space-y-2">
                         ${footer}
                         <a href="${safeUrl(link.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700">
-                            원문 보기 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                            ${L('원문 보기', 'View original')} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
                     </div>
                 </div>
             </article>`;
@@ -324,7 +350,7 @@
             const count = c === '전체' ? linkState.all.length : linkState.all.filter((l) => catOf(l) === c).length;
             const active = c === linkState.category;
             return `<button type="button" data-cat="${esc(c)}" class="${tabClass(active)}">
-                        ${esc(c)} <span class="${active ? 'text-blue-100' : 'text-slate-400'}">${count}</span></button>`;
+                        ${esc(groupLabel(c))} <span class="${active ? 'text-blue-100' : 'text-slate-400'}">${count}</span></button>`;
         }).join('');
 
         const subBox = document.getElementById('linkSubFilters');
@@ -336,7 +362,7 @@
                 const active = x === linkState.sub;
                 const count = x === '전체' ? inGroup.length : inGroup.filter((l) => (l.sub || '') === x).length;
                 return `<button type="button" data-sub="${esc(x)}" class="${tabClass(active)} !py-1">
-                            ${esc(x)} <span class="${active ? 'text-blue-100' : 'text-slate-400'}">${count}</span></button>`;
+                            ${esc(subLabel(x))} <span class="${active ? 'text-blue-100' : 'text-slate-400'}">${count}</span></button>`;
             }).join('')
             : '';
     }
@@ -357,7 +383,7 @@
         const items = filteredLinks();
         renderLinkFilters();
         if (!items.length) {
-            list.innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-8">${linkState.all.length ? '조건에 맞는 링크가 없습니다.' : '아직 저장된 링크가 없습니다.'}</p>`;
+            list.innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-8">${linkState.all.length ? L('조건에 맞는 링크가 없습니다.', 'No links match your filters.') : L('아직 저장된 링크가 없습니다.', 'No links saved yet.')}</p>`;
             more.classList.add('hidden');
             return;
         }
@@ -378,7 +404,7 @@
         for (const { l, g, sub } of ordered.slice(0, linkState.shown)) {
             if (g !== lastGroup) {
                 html += `<div class="col-span-full flex items-center gap-2 ${lastGroup === null ? '' : 'mt-3'}">
-                    <h3 class="text-sm font-bold text-slate-700">${esc(g)}</h3>
+                    <h3 class="text-sm font-bold text-slate-700">${esc(groupLabel(g))}</h3>
                     <span class="text-[11px] text-slate-400">${items.filter((x) => catOf(x) === g).length}</span>
                     <span class="flex-1 h-px bg-slate-100"></span></div>`;
                 lastGroup = g;
@@ -386,7 +412,7 @@
             }
             if (sub !== lastSub && sub) {
                 html += `<div class="col-span-full flex items-center gap-2 pl-1">
-                    <h4 class="text-xs font-semibold text-slate-500"><i class="fa-solid fa-angle-right mr-1 text-slate-300"></i>${esc(sub)}</h4>
+                    <h4 class="text-xs font-semibold text-slate-500"><i class="fa-solid fa-angle-right mr-1 text-slate-300"></i>${esc(subLabel(sub))}</h4>
                     <span class="text-[11px] text-slate-400">${items.filter((x) => catOf(x) === g && (x.sub || '') === sub).length}</span></div>`;
             }
             lastSub = sub;
@@ -395,6 +421,8 @@
         list.innerHTML = html;
         more.classList.toggle('hidden', ordered.length <= linkState.shown);
     }
+
+    let linksLoaded = false;
 
     async function initLinks() {
         const list = document.getElementById('linkList');
@@ -431,6 +459,7 @@
         } catch (e) {
             console.warn(e);
         }
+        linksLoaded = true;
         renderLinks();
     }
 
@@ -488,29 +517,40 @@
     let boardConfig = null;
     let boardPosts = [];
     let boardShown = BOARD_PAGE_SIZE;
+    let boardLoaded = false;   // 글 목록을 한 번이라도 제대로 읽었는지 (언어 전환 때 다시 읽을지 결정)
+
+    let noticesCache = null;
 
     async function renderNotices() {
-        const box = document.getElementById('noticeList');
-        if (!box) return;
+        if (!document.getElementById('noticeList')) return;
         let notices = [];
         try {
             notices = await fetchJson('data/notices.json');
         } catch {}
+        noticesCache = Array.isArray(notices) ? notices : [];
+        drawNotices();
+    }
+
+    // 영문 화면에서는 공지의 titleEn·bodyEn 을 쓰고, 없으면 한국어 원문을 보여준다.
+    function drawNotices() {
+        const box = document.getElementById('noticeList');
+        if (!box || !noticesCache) return;
+        const notices = noticesCache.slice();
         notices.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || String(b.createdAt).localeCompare(String(a.createdAt)));
         box.innerHTML = notices.length
             ? notices.map((n) => `
                 <li>
                     <details class="group py-3">
                         <summary class="flex items-center gap-2 cursor-pointer list-none">
-                            ${n.pinned ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 font-semibold flex-shrink-0">고정</span>' : ''}
-                            <span class="flex-1 min-w-0 text-sm font-semibold text-slate-800 break-words">${esc(n.title)}</span>
+                            ${n.pinned ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-100 text-violet-700 font-semibold flex-shrink-0">${L('고정', 'Pinned')}</span>` : ''}
+                            <span class="flex-1 min-w-0 text-sm font-semibold text-slate-800 break-words">${esc(L(n.title, n.titleEn || n.title))}</span>
                             <span class="text-[11px] text-slate-400 flex-shrink-0">${fmtDate(n.createdAt)}</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform group-open:rotate-180"></i>
                         </summary>
-                        ${n.body ? `<p class="mt-2 text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words">${esc(n.body)}</p>` : ''}
+                        ${n.body ? `<p class="mt-2 text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words">${esc(L(n.body, n.bodyEn || n.body))}</p>` : ''}
                     </details>
                 </li>`).join('')
-            : '<li class="text-xs text-slate-400 text-center py-6">아직 공지가 없습니다.</li>';
+            : `<li class="text-xs text-slate-400 text-center py-6">${L('아직 공지가 없습니다.', 'No notices yet.')}</li>`;
     }
 
     const sheetId = (url) => (String(url || '').match(/\/spreadsheets\/d\/([\w-]{20,})/) || [])[1] || null;
@@ -643,17 +683,19 @@
         return { like: Math.max(like, 0), dislike: Math.max(dislike, 0), top, replies, total };
     }
 
-    const timeLabel = (r) => (r.time ? FMT_TIME(r.time) : r.pending ? '방금' : esc(r.timeText));
+    const timeLabel = (r) => (r.time ? FMT_TIME(r.time) : r.pending ? L('방금', 'just now') : esc(r.timeText));
+    // 이름을 비운 글·댓글은 '방문자'로 저장되므로 화면에서만 영어로 바꾼다.
+    const who = (name) => (name === '방문자' ? L('방문자', 'Visitor') : name);
 
     function composeHtml(postId, parentId, prefill) {
         const name = lsGet('hdlee_board_name', '');
         return `
             <form data-compose data-post="${esc(postId)}" data-parent="${esc(parentId || '')}" class="mt-2 space-y-1.5">
-                <input name="name" type="text" maxlength="30" value="${esc(name)}" placeholder="이름 (비워 두면 방문자)" class="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400">
-                <textarea name="body" rows="2" maxlength="500" required placeholder="${parentId ? '답글을 입력하세요' : '댓글을 입력하세요'}" class="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400 resize-y">${esc(prefill || '')}</textarea>
+                <input name="name" type="text" maxlength="30" value="${esc(name)}" placeholder="${L('이름 (비워 두면 방문자)', 'Name (optional)')}" class="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400">
+                <textarea name="body" rows="2" maxlength="500" required placeholder="${parentId ? L('답글을 입력하세요', 'Write a reply') : L('댓글을 입력하세요', 'Write a comment')}" class="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400 resize-y">${esc(prefill || '')}</textarea>
                 <div class="flex justify-end gap-1.5">
-                    ${parentId ? `<button type="button" data-reply-cancel="${esc(parentId)}" class="text-[11px] px-3 py-1.5 rounded-lg bg-slate-100 text-slate-500">취소</button>` : ''}
-                    <button type="submit" class="text-[11px] px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-medium">등록</button>
+                    ${parentId ? `<button type="button" data-reply-cancel="${esc(parentId)}" class="text-[11px] px-3 py-1.5 rounded-lg bg-slate-100 text-slate-500">${L('취소', 'Cancel')}</button>` : ''}
+                    <button type="submit" class="text-[11px] px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-medium">${L('등록', 'Post')}</button>
                 </div>
             </form>`;
     }
@@ -664,11 +706,11 @@
         return `
             <li class="py-2">
                 <div class="flex items-center gap-2 text-[11px]">
-                    <span class="font-semibold text-slate-700 break-words min-w-0">${esc(c.name.slice(0, 30))}</span>
+                    <span class="font-semibold text-slate-700 break-words min-w-0">${esc(who(c.name).slice(0, 30))}</span>
                     <span class="text-slate-400 flex-shrink-0">${timeLabel(c)}</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line break-words">${esc(c.body)}</p>
-                ${canReply ? `<button type="button" data-reply="${esc(rid)}" data-reply-to="${esc(isReply ? c.name : '')}" class="text-[11px] text-violet-600 hover:underline mt-0.5">답글</button>` : ''}
+                ${canReply ? `<button type="button" data-reply="${esc(rid)}" data-reply-to="${esc(isReply ? c.name : '')}" class="text-[11px] text-violet-600 hover:underline mt-0.5">${L('답글', 'Reply')}</button>` : ''}
                 ${!isReply && c.id in replyDraft ? composeHtml(postId, c.id, replyDraft[c.id]) : ''}
                 ${!isReply && (replies[c.id] || []).length ? `<ul class="mt-1 ml-3 pl-3 border-l border-slate-200">${replies[c.id].sort((a, b) => (a.time || 0) - (b.time || 0)).map((r) => commentHtml(r, postId, replies, true, c.id)).join('')}</ul>` : ''}
             </li>`;
@@ -684,10 +726,10 @@
             <div class="pl-9 mt-2 flex items-center gap-2">
                 ${btn('좋아요', 'fa-thumbs-up', a.like, mine === '좋아요')}
                 ${btn('싫어요', 'fa-thumbs-down', a.dislike, mine === '싫어요')}
-                <button type="button" data-thread-toggle class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full border ${open ? 'border-violet-300 text-violet-700 bg-violet-50' : 'bg-white border-slate-200 text-slate-500 hover:border-violet-300'}"><i class="fa-regular fa-comment"></i> 댓글 ${a.total}</button>
+                <button type="button" data-thread-toggle class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full border ${open ? 'border-violet-300 text-violet-700 bg-violet-50' : 'bg-white border-slate-200 text-slate-500 hover:border-violet-300'}"><i class="fa-regular fa-comment"></i> ${L('댓글', 'Comments')} ${a.total}</button>
             </div>
             ${open ? `<div class="pl-9 mt-2">
-                ${a.top.length ? `<ul class="divide-y divide-slate-100">${a.top.map((c) => commentHtml(c, p.id, a.replies, false)).join('')}</ul>` : '<p class="text-[11px] text-slate-400">첫 댓글을 남겨 보세요.</p>'}
+                ${a.top.length ? `<ul class="divide-y divide-slate-100">${a.top.map((c) => commentHtml(c, p.id, a.replies, false)).join('')}</ul>` : `<p class="text-[11px] text-slate-400">${L('첫 댓글을 남겨 보세요.', 'Be the first to comment.')}</p>`}
                 ${composeHtml(p.id, '', '')}
             </div>` : ''}`;
     }
@@ -698,8 +740,8 @@
         return `
             <li class="py-4" data-post-id="${esc(p.id)}">
                 <div class="flex items-center gap-2 mb-1.5">
-                    <span class="w-7 h-7 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center text-[11px] font-bold flex-shrink-0">${esc(p.name.slice(0, 1))}</span>
-                    <span class="min-w-0 text-sm font-semibold text-slate-800 break-words">${esc(p.name.slice(0, 30))}</span>
+                    <span class="w-7 h-7 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center text-[11px] font-bold flex-shrink-0">${esc(who(p.name).slice(0, 1))}</span>
+                    <span class="min-w-0 text-sm font-semibold text-slate-800 break-words">${esc(who(p.name).slice(0, 30))}</span>
                     <span class="text-[11px] text-slate-400 ml-auto flex-shrink-0">${p.time ? FMT_TIME(p.time) : esc(p.timeText)}</span>
                 </div>
                 <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line break-words pl-9">${esc(p.body)}</p>
@@ -720,7 +762,8 @@
         try {
             const table = await loadSheet(sheetId(boardConfig.activity.sheetUrl));
             actRows = tableToActivity(table);
-            say(`반응 기록 ${actRows.length}건 읽음 (열: ${table.cols.map((c) => c.label || '(빈칸)').join(', ')})`);
+            say(L(`반응 기록 ${actRows.length}건 읽음 (열: ${table.cols.map((c) => c.label || '(빈칸)').join(', ')})`,
+                `Loaded ${actRows.length} reaction records (columns: ${table.cols.map((c) => c.label || '(blank)').join(', ')})`));
             if (actPending.length && (actRows.length >= actPendingBase + actPending.length || Date.now() - actPendingAt > 40000)) actPending = [];
             const busy = document.activeElement?.closest?.('[data-compose]');
             document.querySelectorAll('#boardPostList [data-post-id]').forEach((li) => {
@@ -729,7 +772,8 @@
             });
         } catch (e) {
             console.error('board activity', e);
-            say(`반응 시트 읽기 실패: ${e.message} — 시트 공유가 '링크가 있는 모든 사용자(뷰어)'인지 확인하세요.`);
+            say(L(`반응 시트 읽기 실패: ${e.message} — 시트 공유가 '링크가 있는 모든 사용자(뷰어)'인지 확인하세요.`,
+                `Could not read reactions: ${e.message}`));
         }
     }
 
@@ -770,7 +814,7 @@
 
     function throttled() {
         if (Date.now() - lastSendAt < 3000) {
-            if (window.showToast) window.showToast('잠시 후 다시 눌러 주세요.');
+            if (window.showToast) window.showToast(L('잠시 후 다시 눌러 주세요.', 'Please wait a moment and try again.'));
             return true;
         }
         lastSendAt = Date.now();
@@ -815,33 +859,34 @@
         const list = all.slice(0, boardShown);
         box.innerHTML = all.length
             ? list.map(postHtml).join('') + (all.length > boardShown
-                ? '<li class="pt-4 text-center"><button type="button" data-board-more class="text-xs px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium">더 보기</button></li>'
+                ? `<li class="pt-4 text-center"><button type="button" data-board-more class="text-xs px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium">${L('더 보기', 'Show more')}</button></li>`
                 : '')
-            : `<li class="text-xs text-slate-400 text-center py-6">${boardConfig?.moderation ? '아직 공개된 글이 없습니다. 첫 글을 남겨 주세요!' : '아직 글이 없습니다. 첫 글을 남겨 주세요!'}</li>`;
+            : `<li class="text-xs text-slate-400 text-center py-6">${boardConfig?.moderation ? L('아직 공개된 글이 없습니다. 첫 글을 남겨 주세요!', 'No posts are public yet. Be the first to write one!') : L('아직 글이 없습니다. 첫 글을 남겨 주세요!', 'No posts yet. Be the first to write one!')}</li>`;
     }
 
     async function loadBoardPosts() {
         const box = document.getElementById('boardPostList');
         const id = sheetId(boardConfig?.sheetUrl);
         if (!id) {
-            box.innerHTML = '<li class="text-xs text-slate-400 text-center py-6">방문자 게시판을 준비하고 있습니다.</li>';
+            box.innerHTML = `<li class="text-xs text-slate-400 text-center py-6">${L('방문자 게시판을 준비하고 있습니다.', 'The guestbook is being prepared.')}</li>`;
             return;
         }
-        box.innerHTML = '<li class="text-xs text-slate-400 text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i> 불러오는 중...</li>';
+        box.innerHTML = `<li class="text-xs text-slate-400 text-center py-6"><i class="fa-solid fa-spinner fa-spin mr-1"></i> ${L('불러오는 중...', 'Loading...')}</li>`;
         let table;
         try {
             table = await loadSheet(id);
         } catch (e) {
             console.error('board sheet', e);
-            box.innerHTML = `<li class="text-xs text-slate-400 text-center py-6">글 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.<br><span class="text-[10px]">(시트 읽기 실패: ${esc(e.message)})</span></li>`;
+            box.innerHTML = `<li class="text-xs text-slate-400 text-center py-6">${L('글 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.', 'Could not load posts. Please refresh in a moment.')}<br><span class="text-[10px]">(${L('시트 읽기 실패', 'sheet error')}: ${esc(e.message)})</span></li>`;
             return;
         }
         try {
             boardPosts = tableToPosts(table, !!boardConfig.moderation);
+            boardLoaded = true;
             renderBoardPosts();
         } catch (e) {
             console.error('board render', e);
-            box.innerHTML = `<li class="text-xs text-slate-400 text-center py-6">글 목록을 표시하지 못했습니다.<br><span class="text-[10px]">(표시 오류: ${esc(e.message)})</span></li>`;
+            box.innerHTML = `<li class="text-xs text-slate-400 text-center py-6">${L('글 목록을 표시하지 못했습니다.', 'Could not display posts.')}<br><span class="text-[10px]">(${L('표시 오류', 'display error')}: ${esc(e.message)})</span></li>`;
             return;
         }
         loadActivity();   // 반응 시트가 늦거나 실패해도 글 목록은 먼저 보여 준다
@@ -877,7 +922,7 @@
         frame.addEventListener('load', () => {
             if (!frame.getAttribute('src') || ++frameLoads < 2) return;
             closeWrite();
-            if (window.showToast) window.showToast('✅ 글이 등록되었습니다.');
+            if (window.showToast) window.showToast(L('✅ 글이 등록되었습니다.', '✅ Your post has been submitted.'));
             document.getElementById('boardPostList').scrollIntoView({ behavior: 'smooth', block: 'start' });
             setTimeout(loadBoardPosts, 2000);
             setTimeout(loadBoardPosts, 7000);
@@ -946,8 +991,9 @@
 
     const PAGES = { profile: 'Experience', apps: 'My Apps', links: 'Resources', board: 'Board' };
     const BASE_TITLE = document.title;
+    const baseTitle = () => window.hdleeI18n?.t('site.title', BASE_TITLE) ?? BASE_TITLE;
 
-    function route() {
+    function route(keepScroll) {
         const hash = decodeURIComponent(location.hash.slice(1));
         const page = PAGES[hash] ? hash : 'home'; // 주소 뒤에 아무것도 없으면 프로필 카드와 메뉴만 있는 첫 화면
         document.querySelectorAll('[data-page]').forEach((el) => el.classList.toggle('hidden', el.dataset.page !== page));
@@ -961,8 +1007,8 @@
             if (active) el.setAttribute('aria-current', 'page');
             else el.removeAttribute('aria-current');
         });
-        document.title = page === 'home' ? BASE_TITLE : `${PAGES[page]} - ${BASE_TITLE}`;
-        window.scrollTo(0, 0);
+        document.title = page === 'home' ? baseTitle() : `${PAGES[page]} - ${baseTitle()}`;
+        if (keepScroll !== true) window.scrollTo(0, 0);
     }
 
     // 관리자가 올린 프로필 사진·이력서는 수정 시각을 주소 뒤에 붙여 캐시를 피한다. 없으면 기본 파일(Study2.png, resume.pdf)을 쓴다.
@@ -976,7 +1022,17 @@
         } catch {}
     }
 
-    window.addEventListener('hashchange', route);
+    window.addEventListener('hashchange', () => route());
+
+    // 언어를 바꾸면 이미 불러온 목록을 새 언어로 다시 그린다(다시 내려받지 않음).
+    document.addEventListener('hdlee:lang', () => {
+        route(true);
+        if (appsData) drawApps(); else if (appsFailed) appsError();
+        if (linksLoaded) renderLinks();
+        drawNotices();
+        if (boardLoaded) renderBoardPosts();
+        else if (boardConfig) loadBoardPosts();
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
         route();

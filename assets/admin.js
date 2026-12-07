@@ -24,6 +24,7 @@
     let selected = [];     // 노출할 저장소 이름 (순서 = 표시 순서)
     let repos = [];        // 고를 수 있는 공개 저장소
     let intros = {};       // 저장소 이름(소문자) → 관리자가 쓴 소개 문구
+    let introsEn = {};     // 저장소 이름(소문자) → 영문 화면용 소개 문구 (overrides[이름].descriptionEn)
     let target = 'apps';   // 잠금 해제 후 열 화면: apps | links | board
 
     const $ = (id) => document.getElementById(id);
@@ -130,7 +131,7 @@
 
     function close() {
         $('adminAppsModal').classList.add('opacity-0', 'pointer-events-none');
-        ['adminTokenInput', 'adminNewPw', 'adminNewPw2', 'adminPwInput', 'adminLinkUrls', 'adminLinkTitle', 'adminLinkSummary', 'adminLinkTags', 'adminNoticeTitle', 'adminNoticeBody', 'adminPhotoFile', 'adminResumeFile'].forEach((id) => { $(id).value = ''; });
+        ['adminTokenInput', 'adminNewPw', 'adminNewPw2', 'adminPwInput', 'adminLinkUrls', 'adminLinkTitle', 'adminLinkSummary', 'adminLinkTags', 'adminNoticeTitle', 'adminNoticeBody', 'adminNoticeTitleEn', 'adminNoticeBodyEn', 'adminPhotoFile', 'adminResumeFile'].forEach((id) => { $(id).value = ''; });
         $('adminPhotoPreview').classList.add('hidden');
         $('adminSetupError').textContent = '';
         $('adminLoginError').textContent = '';
@@ -159,7 +160,9 @@
                   </div>
                   ${on ? `
                     <textarea data-intro="${esc(r.name)}" rows="2" placeholder="앱 소개를 직접 쓰세요. 비워 두면 GitHub 저장소 설명을 씁니다."
-                              class="mt-2 w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${esc(intros[r.name.toLowerCase()] || '')}</textarea>` : ''}
+                              class="mt-2 w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${esc(intros[r.name.toLowerCase()] || '')}</textarea>
+                    <textarea data-intro-en="${esc(r.name)}" rows="2" lang="en" placeholder="English intro (shown on the English page; leave empty to show the Korean intro)"
+                              class="mt-1.5 w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${esc(introsEn[r.name.toLowerCase()] || '')}</textarea>` : ''}
                 </li>`;
         };
 
@@ -178,6 +181,9 @@
             intros = Object.fromEntries(Object.entries(config.overrides || {})
                 .filter(([, v]) => v && v.description)
                 .map(([k, v]) => [k.toLowerCase(), v.description]));
+            introsEn = Object.fromEntries(Object.entries(config.overrides || {})
+                .filter(([, v]) => v && v.descriptionEn)
+                .map(([k, v]) => [k.toLowerCase(), v.descriptionEn]));
             repos = list;
             renderList();
         } catch (e) {
@@ -202,6 +208,9 @@
                 const entry = { ...(overrides[key] || {}) };
                 if (intro) entry.description = intro;
                 else delete entry.description;
+                const introEn = (introsEn[name.toLowerCase()] || '').trim();
+                if (introEn) entry.descriptionEn = introEn;
+                else delete entry.descriptionEn;
                 if (Object.keys(entry).length) overrides[key] = entry;
                 else delete overrides[key];
             }
@@ -602,9 +611,16 @@
                 pinned: $('adminNoticePinned').checked,
                 createdAt: new Date().toISOString(),
             };
+            // 영문 화면용 제목·내용(선택). 비워 두면 영문 화면에서도 한국어 공지를 보여준다.
+            const titleEn = $('adminNoticeTitleEn').value.trim();
+            const bodyEn = $('adminNoticeBodyEn').value.trim();
+            if (titleEn) notice.titleEn = titleEn;
+            if (bodyEn) notice.bodyEn = bodyEn;
             await writeJson(NOTICES_PATH, [notice, ...data], sha, `홈페이지에서 공지 추가: ${title}`.slice(0, 100));
             $('adminNoticeTitle').value = '';
             $('adminNoticeBody').value = '';
+            $('adminNoticeTitleEn').value = '';
+            $('adminNoticeBodyEn').value = '';
             $('adminNoticePinned').checked = false;
             toast('✅ 공지를 올렸습니다. 1~2분 뒤 게시판에 나타납니다.');
             loadNoticeList();
@@ -928,6 +944,8 @@
         $('adminAppList').addEventListener('input', (e) => {
             const name = e.target.dataset.intro;
             if (name) intros[name.toLowerCase()] = e.target.value;
+            const nameEn = e.target.dataset.introEn;
+            if (nameEn) introsEn[nameEn.toLowerCase()] = e.target.value;
         });
         $('adminAppList').addEventListener('change', (e) => {
             const name = e.target.dataset.toggle;
