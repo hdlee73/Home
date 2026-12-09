@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:04:44.984Z",
+  "updatedAt": "2026-12-09T22:21:56.466Z",
   "owner": "hdlee73",
   "apps": [
     {
@@ -13,7 +13,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/fss-insights-web",
       "homepage": "https://hdlee73.github.io/fss-insights-web/",
-      "pushedAt": "2026-12-06T23:54:38Z",
+      "pushedAt": "2026-12-09T08:19:19Z",
       "release": null
     },
     {
@@ -27,7 +27,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/FSS_insights",
       "homepage": null,
-      "pushedAt": "2026-12-09T06:39:07Z",
+      "pushedAt": "2026-12-09T22:10:14Z",
       "release": {
         "tag": "v3.2.0",
         "name": "FSS Insights v3.2.0",
