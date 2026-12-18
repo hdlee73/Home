@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="site-version" content="2.12.0">
+    <meta name="site-version" content="2.13.0">
     <meta name="author" content="이현덕 (hdlee73@gmail.com)">
     <title>이현덕 홈페이지</title>
     <meta name="description" content="공인회계사 이현덕의 홈페이지입니다. 이력과 직접 만든 앱, 유튜브·블로그 자료실을 모아 두었습니다.">
@@ -112,7 +112,7 @@
                          onerror="this.onerror=null; this.src='https://placehold.co/300x300/e2e8f0/1e293b?text=HyunDuk+Lee';"
                          class="w-full h-full object-cover rounded-full bg-slate-100">
                 </div>
-                <span class="absolute bottom-2 right-2 bg-emerald-500 text-white p-2 rounded-full ring-4 ring-white text-xs shadow-md" title="현재 파견 근무 중" data-i18n-attr="title=profile.badgeTitle">
+                <span class="absolute bottom-2 right-2 bg-emerald-500 text-white p-2 rounded-full ring-4 ring-white text-xs shadow-md" title="금융감독원 26년 경력" data-i18n-attr="title=profile.badgeTitle">
                     <i class="fa-solid fa-briefcase"></i>
                 </span>
             </div>
@@ -126,6 +126,10 @@
                 <h1 data-i18n="profile.name" class="text-3xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">
                     이현덕 <span class="text-lg sm:text-xl font-normal text-slate-500 ml-2">HYUN DUK LEE</span>
                 </h1>
+
+                <p data-i18n="profile.headline" class="text-blue-700 text-sm sm:text-base font-semibold">
+                    금융감독 · 시장감시 · 증권업 및 자산운용사 검사·상시감시 전문가
+                </p>
                 
                 <p data-i18n="profile.lead" class="text-slate-600 text-sm leading-relaxed max-w-2xl">
                     금융감독원에서 26년간 근무하며 금융투자, 은행, 회계, 가상자산 분야의 감독 실무와 제도 업무를 담당했습니다. 그 과정에서 여러 차례의 금융위기와 시장 구조 변화를 현장에서 경험했습니다. 시장 질서 확립과 투자자 보호를 업무의 기본 원칙으로 삼아 왔습니다. 이러한 경험을 바탕으로 새롭게 등장하는 금융 리스크를 점검하고 제도에 반영하는 일에 기여하고자 합니다.
@@ -141,9 +145,13 @@
                         <i class="fa-solid fa-envelope-open-text text-blue-500"></i>
                         hdlee73@gmail.com
                     </a>
-                    <a id="resumeLink" href="resume.pdf" download="resume.pdf" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-sm hover:shadow">
+                    <a id="resumeLink" href="resume.pdf" download="이현덕_국문이력서.pdf" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-sm hover:shadow">
                         <i class="fa-solid fa-file-arrow-down"></i>
-                        <span data-i18n="profile.resume">이력서 (PDF) 다운로드</span>
+                        <span data-i18n="profile.resume">국문 이력서 (PDF)</span>
+                    </a>
+                    <a id="resumeEnLink" href="resume-en.pdf" download="Hyun_Duk_Lee_CV_English.pdf" lang="en" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-sm hover:shadow">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span data-i18n="profile.resumeEn">영문 이력서 (English CV)</span>
                     </a>
                 </div>
                 <button id="profileAdminBtn" type="button" class="text-[11px] text-slate-400 hover:text-slate-600 underline underline-offset-2"><i class="fa-solid fa-key text-amber-400 mr-1"></i><span data-i18n="profile.admin">사진 · 이력서 변경 (관리자)</span></button>
@@ -196,7 +204,7 @@
                     </h2>
                     <div class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-3">
                         <p data-i18n="about.p1">
-                            2000년 금융감독원 입사 이후, 공시심사, 회계감리, 은행/증권 및 자산운용사 검사, 불법금융 대응, 가상자산 감독 등 자본시장의 주요 핵심 분야를 두루 경험해 왔습니다.
+                            2000년 금융감독원 입사 이후, 공시심사, 회계감리, 은행/증권 및 자산운용사 검사·상시감시, 불법금융 대응, 가상자산 감독, 한국거래소 시장감시위원회 파견 등 자본시장의 주요 핵심 분야를 두루 경험해 왔습니다.
                         </p>
                         <p data-i18n="about.p2">
                             대규모 사모펀드 환매중단 대응 및 가교운용사 설립, 증권회사 유동성 위기관리, 가상자산사업자 규제체계 기틀 수립 등 시장의 과제들을 현장에서 차근차근 풀어나갔습니다.
@@ -282,19 +290,22 @@
                     
                     <div class="flex flex-col gap-2">
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
-                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.1">금융회사 검사 (은행 · 증권사 · 운용사 등)</span>
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.1">금융회사 검사 (은행 · 증권사 · 운용사)</span>
                         </span>
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
                             <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.2">금융회사 상시감시</span>
                         </span>
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
-                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.3">회계제도 및 상장법인 회계감리</span>
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.3">상장사 회계감리</span>
                         </span>
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
-                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.4">가상자산사업자 감독·검사</span>
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.4">가상자산사업자 감독</span>
                         </span>
                         <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
-                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.5">금융투자상품 심사 (주식·채권·유동화증권·펀드 등)</span>
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.5">금융투자상품 심사 (은행 · 증권사 · 운용사)</span>
+                        </span>
+                        <span class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 hover:bg-blue-50 hover:text-blue-700 transition-all">
+                            <i class="fa-solid fa-check text-blue-500"></i> <span data-i18n="duty.6">시장감시 및 거래소 협력</span>
                         </span>
                     </div>
                 </section>
@@ -383,6 +394,18 @@
                             </p>
                         </div>
 
+                        <!-- Item 7 (전체 폭) -->
+                        <div class="md:col-span-2 lg:col-span-3 p-4 rounded-2xl bg-blue-50/60 border border-blue-100 space-y-2 hover:border-blue-200 transition-all">
+                            <div class="flex items-center justify-between gap-2 text-xs font-semibold text-blue-600">
+                                <span data-i18n="ach.7.role">시장감시 및 거래소 협력[파견협력관(한국거래소)]</span>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full whitespace-nowrap">2025.12 ~ 2026.12</span>
+                            </div>
+                            <h3 data-i18n="ach.7.title" class="font-bold text-slate-800 text-sm sm:text-base">한국거래소 시장감시위원회 파견</h3>
+                            <p data-i18n="ach.7.desc" class="text-slate-600 text-xs leading-relaxed">
+                                금융감독원 파견협력관으로서 거래소 시장감시와 감독당국 조사·제재 간 연계를 강화하고, 시장감시·시장질서 모니터링 및 감독 협력 업무 수행.
+                            </p>
+                        </div>
+
                     </div>
                 </section>
 
@@ -395,7 +418,7 @@
                             </span>
                             <span data-i18n="career.title">전체 경력 사항</span>
                         </h2>
-                        <span data-i18n="career.range" class="text-xs text-slate-400 font-medium">1999년 ~ 현재</span>
+                        <span data-i18n="career.range" class="text-xs text-slate-400 font-medium">1999년 ~ 2026년</span>
                     </div>
 
                     <!-- Timeline items -->
@@ -406,9 +429,9 @@
                             <div class="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full border-2 border-white bg-blue-600 ring-4 ring-blue-100"></div>
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between">
                                 <h3 data-i18n="career.now" class="font-bold text-slate-800 text-sm sm:text-base">
-                                    한국거래소(시장감시본부) 파견<span class="text-xs font-normal text-blue-600 bg-blue-50 px-2 py-0.5 rounded ml-1">현재</span>
+                                    한국거래소 시장감시위원회 파견
                                 </h3>
-                                <time data-i18n="career.nowTime" class="text-xs text-slate-400 font-medium">2025.12 ~ 현재</time>
+                                <time class="text-xs text-slate-400 font-medium">2025.12 ~ 2026.12</time>
                             </div>
                             <p data-i18n="career.nowSub" class="text-xs sm:text-sm text-slate-600 mt-0.5">금융감독원 파견협력관</p>
                         </div>
@@ -420,7 +443,7 @@
                                 <h3 data-i18n="career.c1" class="font-bold text-slate-800 text-sm sm:text-base">금융감독원 금융투자검사2국장</h3>
                                 <time class="text-xs text-slate-400 font-medium">2024.12 ~ 2025.12</time>
                             </div>
-                            <p data-i18n="career.c1Sub" class="text-xs sm:text-sm text-slate-600 mt-0.5">금융투자회사 검사 및 감독업무 총괄</p>
+                            <p data-i18n="career.c1Sub" class="text-xs sm:text-sm text-slate-600 mt-0.5">증권사·자산운용사 등 금융투자회사 검사 및 감독업무 총괄</p>
                         </div>
 
                         <!-- 2024.01 - 2024.12 -->
@@ -508,7 +531,7 @@
                                 <span class="text-slate-400 font-medium">2008.06 ~ 2013.02</span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <span data-i18n="career.e4"><strong>삼성비자금 의혹관련 특별검사 파견</strong></span>
+                                <span data-i18n="career.e4"><strong>삼성비자금 의혹 관련 특별검사 파견</strong></span>
                                 <span class="text-slate-400 font-medium">2008.01 ~ 2008.06</span>
                             </div>
                             <div class="flex justify-between items-center">
@@ -708,10 +731,16 @@
                     <button id="adminPhotoBtn" type="button" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-medium"><i class="fa-solid fa-camera mr-1"></i> 사진 올리기</button>
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
-                    <div class="text-xs font-semibold text-slate-700">이력서 (PDF)</div>
-                    <p class="text-[11px] text-slate-500">20MB 이하 PDF. 올리면 기존 이력서 파일을 바로 바꿉니다.</p>
+                    <div class="text-xs font-semibold text-slate-700">국문 이력서 (PDF)</div>
+                    <p class="text-[11px] text-slate-500">20MB 이하 PDF. 올리면 기존 국문 이력서 파일을 바로 바꿉니다.</p>
                     <input id="adminResumeFile" type="file" accept="application/pdf,.pdf" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-white file:border file:border-slate-200 file:text-xs">
-                    <button id="adminResumeBtn" type="button" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-medium"><i class="fa-solid fa-file-arrow-up mr-1"></i> 이력서 올리기</button>
+                    <button id="adminResumeBtn" type="button" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-medium"><i class="fa-solid fa-file-arrow-up mr-1"></i> 국문 이력서 올리기</button>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+                    <div class="text-xs font-semibold text-slate-700">영문 이력서 (PDF)</div>
+                    <p class="text-[11px] text-slate-500">20MB 이하 PDF. 올리면 기존 영문 이력서 파일을 바로 바꿉니다.</p>
+                    <input id="adminResumeEnFile" type="file" accept="application/pdf,.pdf" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-white file:border file:border-slate-200 file:text-xs">
+                    <button id="adminResumeEnBtn" type="button" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-medium"><i class="fa-solid fa-file-arrow-up mr-1"></i> 영문 이력서 올리기</button>
                 </div>
                 <p class="text-[11px] text-slate-400">올린 뒤 1~2분 뒤에 방문자 화면에 반영됩니다.</p>
                 <button data-admin-lock type="button" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-medium"><i class="fa-solid fa-lock mr-1"></i> 잠그기</button>
@@ -855,8 +884,8 @@
             }, 3000);
         }
     </script>
-    <script src="assets/i18n.js?v=2.12.0"></script>
-    <script src="assets/site.js?v=2.12.0"></script>
-    <script src="assets/admin.js?v=2.12.0"></script>
+    <script src="assets/i18n.js?v=2.13.0"></script>
+    <script src="assets/site.js?v=2.13.0"></script>
+    <script src="assets/admin.js?v=2.13.0"></script>
 </body>
 </html>

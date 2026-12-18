@@ -1011,7 +1011,7 @@
         if (keepScroll !== true) window.scrollTo(0, 0);
     }
 
-    // 관리자가 올린 프로필 사진·이력서는 수정 시각을 주소 뒤에 붙여 캐시를 피한다. 없으면 기본 파일(Study2.png, resume.pdf)을 쓴다.
+    // 관리자가 올린 프로필 사진·이력서는 수정 시각을 주소 뒤에 붙여 캐시를 피한다. 없으면 기본 파일(Study2.png, resume.pdf, resume-en.pdf)을 쓴다.
     async function initProfile() {
         try {
             const info = await fetchJson('data/profile.json');
@@ -1019,6 +1019,8 @@
             if (info.photo && /^assets\/[\w.-]+$/.test(info.photo) && img) img.src = `${info.photo}?v=${encodeURIComponent(info.photoUpdatedAt || '')}`;
             const link = document.getElementById('resumeLink');
             if (info.resumeUpdatedAt && link) link.href = `resume.pdf?v=${encodeURIComponent(info.resumeUpdatedAt)}`;
+            const linkEn = document.getElementById('resumeEnLink');
+            if (info.resumeEnUpdatedAt && linkEn) linkEn.href = `resume-en.pdf?v=${encodeURIComponent(info.resumeEnUpdatedAt)}`;
         } catch {}
     }
 
