@@ -17,6 +17,7 @@
     const PROFILE_PATH = 'data/profile.json';
     const PHOTO_PATH = 'assets/profile.jpg';
     const RESUME_PATH = 'resume.pdf';
+    const RESUME_EN_PATH = 'resume-en.pdf';
     const VAULT_KEY = 'hdlee_admin_vault_v1';
     const PBKDF2_ITERATIONS = 600000;
 
@@ -131,7 +132,7 @@
 
     function close() {
         $('adminAppsModal').classList.add('opacity-0', 'pointer-events-none');
-        ['adminTokenInput', 'adminNewPw', 'adminNewPw2', 'adminPwInput', 'adminLinkUrls', 'adminLinkTitle', 'adminLinkSummary', 'adminLinkTags', 'adminNoticeTitle', 'adminNoticeBody', 'adminNoticeTitleEn', 'adminNoticeBodyEn', 'adminPhotoFile', 'adminResumeFile'].forEach((id) => { $(id).value = ''; });
+        ['adminTokenInput', 'adminNewPw', 'adminNewPw2', 'adminPwInput', 'adminLinkUrls', 'adminLinkTitle', 'adminLinkSummary', 'adminLinkTags', 'adminNoticeTitle', 'adminNoticeBody', 'adminNoticeTitleEn', 'adminNoticeBodyEn', 'adminPhotoFile', 'adminResumeFile', 'adminResumeEnFile'].forEach((id) => { $(id).value = ''; });
         $('adminPhotoPreview').classList.add('hidden');
         $('adminSetupError').textContent = '';
         $('adminLoginError').textContent = '';
@@ -818,20 +819,23 @@
         }
     });
 
-    const uploadResume = () => withBusy('adminResumeBtn', async () => {
-        const file = $('adminResumeFile').files[0];
+    // 국문(resume.pdf)·영문(resume-en.pdf) 이력서를 같은 방식으로 올린다. 수정 시각은 profile.json 의 key 에 남겨 캐시를 피한다.
+    const uploadResumeFile = ({ inputId, btnId, path, key, label }) => withBusy(btnId, async () => {
+        const file = $(inputId).files[0];
         if (!file) return toast('먼저 PDF 파일을 골라 주세요.');
         if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') return toast('PDF 파일만 올릴 수 있습니다.');
         if (file.size > MAX_RESUME_BYTES) return toast('20MB 이하 파일만 올릴 수 있습니다.');
         try {
-            await putFile(RESUME_PATH, bytesToB64(new Uint8Array(await file.arrayBuffer())), '홈페이지에서 이력서 변경');
-            await touchProfile({ resumeUpdatedAt: new Date().toISOString() });
-            $('adminResumeFile').value = '';
-            toast('✅ 이력서를 올렸습니다. 1~2분 뒤 다운로드에 반영됩니다.');
+            await putFile(path, bytesToB64(new Uint8Array(await file.arrayBuffer())), `홈페이지에서 ${label} 변경`);
+            await touchProfile({ [key]: new Date().toISOString() });
+            $(inputId).value = '';
+            toast(`✅ ${label}를 올렸습니다. 1~2분 뒤 다운로드에 반영됩니다.`);
         } catch (e) {
             toast(e.status === 409 ? '파일이 방금 바뀌었습니다. 다시 시도해 주세요.' : '올리지 못했습니다. 토큰 권한(Contents 쓰기)을 확인해 주세요.');
         }
     });
+    const uploadResume = () => uploadResumeFile({ inputId: 'adminResumeFile', btnId: 'adminResumeBtn', path: RESUME_PATH, key: 'resumeUpdatedAt', label: '국문 이력서' });
+    const uploadResumeEn = () => uploadResumeFile({ inputId: 'adminResumeEnFile', btnId: 'adminResumeEnBtn', path: RESUME_EN_PATH, key: 'resumeEnUpdatedAt', label: '영문 이력서' });
 
     function openTarget() {
         if (target === 'profile') openProfilePanel();
@@ -863,6 +867,7 @@
         $('adminPhotoFile').addEventListener('change', onPhotoPicked);
         $('adminPhotoBtn').addEventListener('click', uploadPhoto);
         $('adminResumeBtn').addEventListener('click', uploadResume);
+        $('adminResumeEnBtn').addEventListener('click', uploadResumeEn);
         $('adminNoticeAddBtn').addEventListener('click', addNotice);
         $('adminBoardSaveBtn').addEventListener('click', saveBoardSettings);
         $('adminHideLoadBtn').addEventListener('click', loadHideList);
