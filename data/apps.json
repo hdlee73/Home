@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T00:23:48.596Z",
+  "updatedAt": "2026-12-19T05:41:23.560Z",
   "owner": "hdlee73",
   "apps": [
     {
@@ -13,7 +13,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/fss-insights-web",
       "homepage": "https://hdlee73.github.io/fss-insights-web/",
-      "pushedAt": "2026-12-17T03:21:24Z",
+      "pushedAt": "2026-12-19T05:13:32Z",
       "release": null
     },
     {
@@ -27,7 +27,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/FSS_insights",
       "homepage": null,
-      "pushedAt": "2026-12-19T00:17:57Z",
+      "pushedAt": "2026-12-19T04:59:43Z",
       "release": {
         "tag": "v3.2.0",
         "name": "FSS Insights v3.2.0",
@@ -57,7 +57,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/EveryLaw",
       "homepage": null,
-      "pushedAt": "2026-11-26T05:42:26Z",
+      "pushedAt": "2026-12-19T03:03:26Z",
       "release": {
         "tag": "v1.8.1",
         "name": "Everylaw 1.8.1",
