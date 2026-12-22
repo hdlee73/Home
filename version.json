@@ -1,10 +1,17 @@
 {
   "name": "이현덕 홈페이지",
-  "version": "2.13.0",
-  "released": "2026-12-18",
+  "version": "2.13.1",
+  "released": "2026-12-22",
   "author": "이현덕",
   "email": "hdlee73@gmail.com",
   "changelog": [
+    {
+      "version": "2.13.1",
+      "date": "2026-12-22",
+      "items": [
+        "프로필 카드의 직함 문구(국문·영문) 삭제"
+      ]
+    },
     {
       "version": "2.13.0",
       "date": "2026-12-18",
