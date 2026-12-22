@@ -20,7 +20,6 @@
         'profile.cert': '<i class="fa-solid fa-certificate"></i> Korean Certified Public Accountant (KICPA)',
         'profile.name': 'Hyun Duk Lee <span class="text-lg sm:text-xl font-normal text-slate-500 ml-2">이현덕</span>',
         'profile.lead': 'I served at the Financial Supervisory Service (FSS) of Korea for 26 years, handling supervision and regulatory policy across financial investment, banking, accounting, and virtual assets. Along the way, I witnessed several financial crises and structural shifts in the market firsthand. Market integrity and investor protection have always been the guiding principles of my work. Building on this experience, I hope to help identify emerging financial risks and reflect them in regulation.',
-        'profile.headline': 'Senior Financial Regulator | Market Surveillance, Securities & Asset Management Supervision',
         'profile.resume': 'Résumé in Korean (PDF)',
         'profile.resumeEn': 'English CV (PDF)',
         'profile.admin': 'Change photo · résumé (admin)',
