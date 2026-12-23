@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T21:24:37.243Z",
+  "updatedAt": "2026-12-23T01:42:16.818Z",
   "owner": "hdlee73",
   "apps": [
     {
@@ -27,7 +27,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/FSS_insights",
       "homepage": null,
-      "pushedAt": "2026-12-22T20:54:31Z",
+      "pushedAt": "2026-12-23T01:39:57Z",
       "release": {
         "tag": "v3.2.0",
         "name": "FSS Insights v3.2.0",
@@ -38,7 +38,7 @@
           {
             "name": "fss-insights-v3.2.0.apk",
             "size": 10921470,
-            "downloads": 19,
+            "downloads": 21,
             "url": "https://github.com/hdlee73/FSS_insights/releases/download/v3.2.0/fss-insights-v3.2.0.apk"
           }
         ],
@@ -123,23 +123,23 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/EngHub",
       "homepage": null,
-      "pushedAt": "2026-12-15T00:00:09Z",
+      "pushedAt": "2026-12-22T23:37:08Z",
       "release": {
-        "tag": "v1.46.0",
-        "name": "EngHub v1.46.0",
-        "publishedAt": "2026-12-01T00:42:09Z",
-        "url": "https://github.com/hdlee73/EngHub/releases/tag/v1.46.0",
-        "notes": "## EngHub v1.46.0\n- Listening: 긴 오디오가 중간에 멈추는 문제를 줄였습니다.\n  - 재생 오류 복구: 파일의 일부가 읽히지 않거나 깨져 있어 재생이 끊기면, 같은 자리에서 다시 시도하고 그래도 안 되면 2초씩 더 건너뛰며 계속 재생합니다(전에는 3번 시도 후 조용히 멈췄어요). 끝내 복구되지 못하면 이유와 함께 알려 줍니다.\n  - 화면을 끄고 오래 들을 때 삼성 배터리 관리가 재생을 멈추는 경우를 위해, 처음 재생할 때 ‘배터리 사용량 제한 해제’ 설정 화면을 한 번 안내합니다. 클라우드(드라이브 등)에서 바로 연 파일은 와이파이 연결도 재생 중에 유지합니다.\n  - 멈춘 원인을 확인할 수 있도록 재생이 멈춘 이유(오류 코드, 다른 앱·헤드셋 때문에 멈춤 등)를 playback.log 파일에 기록합니다. 위치: 내장 메모리/Android/data/com.hdlee73.englishstudy/files/playback.log (내 파일에서 열 수 있어요). 또 멈추면 이 파일을 보내 주세요.\n- 확인 범위: 코드와 자동 시험(CI)까지 확인했고, 실제 원인 파악과 개선 효과는 갤럭시 폴드8 실기기에서 아직 확인하지 못했습니다.\n\n",
+        "tag": "v1.47.1",
+        "name": "EngHub v1.47.1",
+        "publishedAt": "2026-12-22T23:37:09Z",
+        "url": "https://github.com/hdlee73/EngHub/releases/tag/v1.47.1",
+        "notes": "## EngHub v1.47.1\n- Listening: 재생 시간이 -00:00으로 나오고 재생바가 움직이지 않던 문제를 고쳤습니다. 길이 정보가 없는 MP3(VBR·변환 파일)는 파일을 한 번 읽어 길이를 직접 측정해 전체 시간·남은 시간·재생바에 씁니다.\n- Listening: 재생 카드에 건너뛰기 버튼(−10 −5 −2 +2 +5 +10초)을 추가했습니다.\n- 확인 범위: 코드와 자동 시험(CI)까지 확인했고, 실제 파일에서의 동작은 갤럭시 폴드8 실기기에서 아직 확인하지 못했습니다.\n\n",
         "assets": [
           {
-            "name": "EngHub-v1.46.0.apk",
-            "size": 84911080,
-            "downloads": 4,
-            "url": "https://github.com/hdlee73/EngHub/releases/download/v1.46.0/EngHub-v1.46.0.apk"
+            "name": "EngHub-v1.47.1.apk",
+            "size": 85975064,
+            "downloads": 2,
+            "url": "https://github.com/hdlee73/EngHub/releases/download/v1.47.1/EngHub-v1.47.1.apk"
           }
         ],
-        "primaryAsset": "EngHub-v1.46.0.apk",
-        "zipball": "https://api.github.com/repos/hdlee73/EngHub/zipball/v1.46.0"
+        "primaryAsset": "EngHub-v1.47.1.apk",
+        "zipball": "https://api.github.com/repos/hdlee73/EngHub/zipball/v1.47.1"
       }
     },
     {
