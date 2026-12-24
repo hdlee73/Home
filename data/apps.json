@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:49:56.546Z",
+  "updatedAt": "2026-12-24T08:43:17.785Z",
   "owner": "hdlee73",
   "apps": [
     {
@@ -27,7 +27,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/FSS_insights",
       "homepage": null,
-      "pushedAt": "2026-12-24T01:47:38Z",
+      "pushedAt": "2026-12-24T08:39:18Z",
       "release": {
         "tag": "v3.2.0",
         "name": "FSS Insights v3.2.0",
@@ -38,7 +38,7 @@
           {
             "name": "fss-insights-v3.2.0.apk",
             "size": 10921470,
-            "downloads": 21,
+            "downloads": 22,
             "url": "https://github.com/hdlee73/FSS_insights/releases/download/v3.2.0/fss-insights-v3.2.0.apk"
           }
         ],
@@ -123,23 +123,23 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/EngHub",
       "homepage": null,
-      "pushedAt": "2026-12-24T01:37:21Z",
+      "pushedAt": "2026-12-24T08:02:00Z",
       "release": {
-        "tag": "v1.48.0",
-        "name": "EngHub v1.48.0",
-        "publishedAt": "2026-12-24T01:37:21Z",
-        "url": "https://github.com/hdlee73/EngHub/releases/tag/v1.48.0",
-        "notes": "## EngHub v1.48.0\n- 자연스러운 읽기 음성: 스피킹 연습에서 읽어 주는 영어(따라읽기 예문, 롤플레잉·프리토킹 상대의 말)를 기계음 대신 사람 목소리에 가까운 기기 안 음성(Kokoro, sherpa-onnx)으로 읽습니다. 음성 모델(약 100MB)을 한 번 받아야 하며, Speaking 설정과 롤플레잉 화면의 ‘자연스러운 읽기 음성’ 카드에서 ‘음성 모델 받기’를 누르면 됩니다. 켜고 끌 수 있고, 모델이 없거나 문제가 생기면 기존 기기 음성으로 자동 전환됩니다. 미국식은 여성(af_bella), 영국식은 여성(bf_emma) 목소리입니다. 한국어 문장은 기존 기기 음성 그대로입니다.\n- 블루투스 헤드셋 인식률: 헤드셋 마이크가 열리기를 조금 더 기다리고(말 앞부분이 잘리는 것 방지), 헤드셋일 때는 통화용 입력(VOICE_COMMUNICATION)으로 녹음합니다. 헤드셋 마이크는 소리가 작아서 예전에는 ‘말이 들리지 않았어요’로 처리되거나 말 끝 감지가 안 되는 경우가 있었는데, 기준을 낮추고 작은 소리를 더 크게 키워 인식기에 넘깁니다.\n- 확인 범위: 코드와 자동 시험(CI)까지 확인했고, 음성 품질·지연 시간(첫 문장 1초 안팎 예상",
+        "tag": "v1.48.2",
+        "name": "EngHub v1.48.2",
+        "publishedAt": "2026-12-24T08:02:01Z",
+        "url": "https://github.com/hdlee73/EngHub/releases/tag/v1.48.2",
+        "notes": "## EngHub v1.48.2\n- 따라읽기에서 말을 마친 뒤 인식·판정·다음 문장으로 넘어가기까지의 대기를 줄였습니다.\n  - 말하는 동안 이미 보여 주던 실시간 인식 결과가 말 전체를 덮고 있으면, 끝난 뒤 녹음 전체를 다시 인식하지 않고 그 결과를 바로 판정에 씁니다(기기 안 인식에서 가장 오래 걸리던 부분, 문장 길이에 따라 몇 초 단축). 실시간 인식이 아직 돌고 있으면 끝나기를 기다린 뒤 씁니다.\n  - 정답 결과를 보여 주는 시간을 3초에서 1.5초로 줄였습니다.\n  - 말이 끝났다고 판단하는 침묵 시간을 0.9초에서 0.8초로 줄였습니다.\n- 확인 범위: 코드와 자동 시험(CI)까지 확인했고, 실제 단축 효과는 갤럭시 폴드8 실기기에서 아직 확인하지 못했습니다. 말이 끝나기 전에 넘어가거나 마지막 단어가 빠지면 알려 주세요.\n\n",
         "assets": [
           {
-            "name": "EngHub-v1.48.0.apk",
-            "size": 85989600,
-            "downloads": 0,
-            "url": "https://github.com/hdlee73/EngHub/releases/download/v1.48.0/EngHub-v1.48.0.apk"
+            "name": "EngHub-v1.48.2.apk",
+            "size": 86026672,
+            "downloads": 1,
+            "url": "https://github.com/hdlee73/EngHub/releases/download/v1.48.2/EngHub-v1.48.2.apk"
           }
         ],
-        "primaryAsset": "EngHub-v1.48.0.apk",
-        "zipball": "https://api.github.com/repos/hdlee73/EngHub/zipball/v1.48.0"
+        "primaryAsset": "EngHub-v1.48.2.apk",
+        "zipball": "https://api.github.com/repos/hdlee73/EngHub/zipball/v1.48.2"
       }
     },
     {
