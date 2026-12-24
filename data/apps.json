@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T21:31:07.690Z",
+  "updatedAt": "2026-12-24T01:49:56.546Z",
   "owner": "hdlee73",
   "apps": [
     {
@@ -13,7 +13,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/fss-insights-web",
       "homepage": "https://hdlee73.github.io/fss-insights-web/",
-      "pushedAt": "2026-12-19T05:13:32Z",
+      "pushedAt": "2026-12-23T22:33:22Z",
       "release": null
     },
     {
@@ -27,7 +27,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/FSS_insights",
       "homepage": null,
-      "pushedAt": "2026-12-23T20:37:48Z",
+      "pushedAt": "2026-12-24T01:47:38Z",
       "release": {
         "tag": "v3.2.0",
         "name": "FSS Insights v3.2.0",
@@ -123,23 +123,23 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/EngHub",
       "homepage": null,
-      "pushedAt": "2026-12-22T23:37:08Z",
+      "pushedAt": "2026-12-24T01:37:21Z",
       "release": {
-        "tag": "v1.47.1",
-        "name": "EngHub v1.47.1",
-        "publishedAt": "2026-12-22T23:37:09Z",
-        "url": "https://github.com/hdlee73/EngHub/releases/tag/v1.47.1",
-        "notes": "## EngHub v1.47.1\n- Listening: 재생 시간이 -00:00으로 나오고 재생바가 움직이지 않던 문제를 고쳤습니다. 길이 정보가 없는 MP3(VBR·변환 파일)는 파일을 한 번 읽어 길이를 직접 측정해 전체 시간·남은 시간·재생바에 씁니다.\n- Listening: 재생 카드에 건너뛰기 버튼(−10 −5 −2 +2 +5 +10초)을 추가했습니다.\n- 확인 범위: 코드와 자동 시험(CI)까지 확인했고, 실제 파일에서의 동작은 갤럭시 폴드8 실기기에서 아직 확인하지 못했습니다.\n\n",
+        "tag": "v1.48.0",
+        "name": "EngHub v1.48.0",
+        "publishedAt": "2026-12-24T01:37:21Z",
+        "url": "https://github.com/hdlee73/EngHub/releases/tag/v1.48.0",
+        "notes": "## EngHub v1.48.0\n- 자연스러운 읽기 음성: 스피킹 연습에서 읽어 주는 영어(따라읽기 예문, 롤플레잉·프리토킹 상대의 말)를 기계음 대신 사람 목소리에 가까운 기기 안 음성(Kokoro, sherpa-onnx)으로 읽습니다. 음성 모델(약 100MB)을 한 번 받아야 하며, Speaking 설정과 롤플레잉 화면의 ‘자연스러운 읽기 음성’ 카드에서 ‘음성 모델 받기’를 누르면 됩니다. 켜고 끌 수 있고, 모델이 없거나 문제가 생기면 기존 기기 음성으로 자동 전환됩니다. 미국식은 여성(af_bella), 영국식은 여성(bf_emma) 목소리입니다. 한국어 문장은 기존 기기 음성 그대로입니다.\n- 블루투스 헤드셋 인식률: 헤드셋 마이크가 열리기를 조금 더 기다리고(말 앞부분이 잘리는 것 방지), 헤드셋일 때는 통화용 입력(VOICE_COMMUNICATION)으로 녹음합니다. 헤드셋 마이크는 소리가 작아서 예전에는 ‘말이 들리지 않았어요’로 처리되거나 말 끝 감지가 안 되는 경우가 있었는데, 기준을 낮추고 작은 소리를 더 크게 키워 인식기에 넘깁니다.\n- 확인 범위: 코드와 자동 시험(CI)까지 확인했고, 음성 품질·지연 시간(첫 문장 1초 안팎 예상",
         "assets": [
           {
-            "name": "EngHub-v1.47.1.apk",
-            "size": 85975064,
-            "downloads": 2,
-            "url": "https://github.com/hdlee73/EngHub/releases/download/v1.47.1/EngHub-v1.47.1.apk"
+            "name": "EngHub-v1.48.0.apk",
+            "size": 85989600,
+            "downloads": 0,
+            "url": "https://github.com/hdlee73/EngHub/releases/download/v1.48.0/EngHub-v1.48.0.apk"
           }
         ],
-        "primaryAsset": "EngHub-v1.47.1.apk",
-        "zipball": "https://api.github.com/repos/hdlee73/EngHub/zipball/v1.47.1"
+        "primaryAsset": "EngHub-v1.48.0.apk",
+        "zipball": "https://api.github.com/repos/hdlee73/EngHub/zipball/v1.48.0"
       }
     },
     {
