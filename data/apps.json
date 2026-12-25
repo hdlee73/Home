@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:54:21.505Z",
+  "updatedAt": "2026-12-25T16:29:15.139Z",
   "owner": "hdlee73",
   "apps": [
     {
@@ -27,7 +27,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/FSS_insights",
       "homepage": null,
-      "pushedAt": "2026-12-25T05:27:35Z",
+      "pushedAt": "2026-12-25T16:09:55Z",
       "release": {
         "tag": "v3.2.0",
         "name": "FSS Insights v3.2.0",
@@ -98,7 +98,7 @@
           {
             "name": "everycorp-v1.15.0.apk",
             "size": 2369744,
-            "downloads": 7,
+            "downloads": 8,
             "url": "https://github.com/hdlee73/EveryCorp/releases/download/v1.15.0/everycorp-v1.15.0.apk"
           },
           {
@@ -134,7 +134,7 @@
           {
             "name": "EngHub-v1.48.2.apk",
             "size": 86026672,
-            "downloads": 1,
+            "downloads": 2,
             "url": "https://github.com/hdlee73/EngHub/releases/download/v1.48.2/EngHub-v1.48.2.apk"
           }
         ],
