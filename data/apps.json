@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:37:07.917Z",
+  "updatedAt": "2026-12-29T11:39:56.565Z",
   "owner": "hdlee73",
   "apps": [
     {
@@ -27,7 +27,7 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/FSS_insights",
       "homepage": null,
-      "pushedAt": "2026-12-29T03:32:01Z",
+      "pushedAt": "2026-12-29T11:39:31Z",
       "release": {
         "tag": "v3.2.0",
         "name": "FSS Insights v3.2.0",
@@ -38,7 +38,7 @@
           {
             "name": "fss-insights-v3.2.0.apk",
             "size": 10921470,
-            "downloads": 23,
+            "downloads": 24,
             "url": "https://github.com/hdlee73/FSS_insights/releases/download/v3.2.0/fss-insights-v3.2.0.apk"
           }
         ],
@@ -123,23 +123,23 @@
       "stars": 1,
       "url": "https://github.com/hdlee73/EngHub",
       "homepage": null,
-      "pushedAt": "2026-12-26T15:29:06Z",
+      "pushedAt": "2026-12-29T07:54:10Z",
       "release": {
-        "tag": "v1.48.4",
-        "name": "EngHub v1.48.4",
-        "publishedAt": "2026-12-26T15:29:06Z",
-        "url": "https://github.com/hdlee73/EngHub/releases/tag/v1.48.4",
-        "notes": "## EngHub v1.48.4\n- 자연스러운 읽기 음성이 어색하게 들린다는 제보에 대응했습니다(원인은 아직 확정하지 못했고, 아래는 후보에 대한 조치입니다).\n  - 목소리 선택: ‘자연스러운 읽기 음성’ 카드에서 미국식 목소리를 여성 1·2·3, 남성 중에서 고를 수 있습니다. 골라도 어색하면 같은 카드의 스위치를 꺼서 기기 기본 음성과 비교해 보세요.\n  - 문장 정리: 둥근 따옴표·줄표·말줄임표·빈칸(____)·괄호 같은 기호를 읽기 전에 정리해, 음성 엔진이 이상하게 읽는 경우를 줄였습니다.\n  - 소리가 최대 크기를 넘으면 지직거릴 수 있어 넘지 않게 눌러 줍니다.\n- 확인 범위: 코드와 자동 시험(CI)까지 확인했고, 실제로 소리가 나아지는지는 갤럭시 폴드8 실기기에서 확인하지 못했습니다.\n\n",
+        "tag": "v1.48.7",
+        "name": "EngHub v1.48.7",
+        "publishedAt": "2026-12-29T07:54:11Z",
+        "url": "https://github.com/hdlee73/EngHub/releases/tag/v1.48.7",
+        "notes": "## EngHub v1.48.7\n- Listening: MP3 전체 길이가 실제보다 길게(39분 파일이 70분으로) 표시되던 문제를 고쳤습니다. 헤더가 없는 VBR MP3는 플레이어가 첫 부분 비트레이트로 길이를 짐작해 틀렸습니다. 이제 파일의 프레임을 직접 세어 정확한 길이를 구해 남은 시간과 재생바에 씁니다(트랙을 열 때 한 번, 1~2초 이내).\n- 확인 범위: 코드와 자동 시험(CI)까지 확인했고, 갤럭시 폴드8 실기기에서는 아직 확인하지 못했습니다.\n",
         "assets": [
           {
-            "name": "EngHub-v1.48.4.apk",
-            "size": 86028700,
+            "name": "EngHub-v1.48.7.apk",
+            "size": 86036336,
             "downloads": 2,
-            "url": "https://github.com/hdlee73/EngHub/releases/download/v1.48.4/EngHub-v1.48.4.apk"
+            "url": "https://github.com/hdlee73/EngHub/releases/download/v1.48.7/EngHub-v1.48.7.apk"
           }
         ],
-        "primaryAsset": "EngHub-v1.48.4.apk",
-        "zipball": "https://api.github.com/repos/hdlee73/EngHub/zipball/v1.48.4"
+        "primaryAsset": "EngHub-v1.48.7.apk",
+        "zipball": "https://api.github.com/repos/hdlee73/EngHub/zipball/v1.48.7"
       }
     },
     {
